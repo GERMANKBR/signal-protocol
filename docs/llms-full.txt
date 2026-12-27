@@ -1,14 +1,20 @@
-# Korean Market & Crypto Trends API - Full Context
+# Korean Market & Crypto Trends API (한국 시장 트렌드 & 김치프리미엄 차익거래 시그널 API) - Full Context
 
-> Hourly South Korea market data for developers: Google Trends topics, KRW exchange rates, and crypto Kimchi Premium spreads.
+> Hourly South Korea market intelligence & crypto arbitrage API: 200+ coin Kimchi Premium spreads (Upbit vs Binance), fee-adjusted Net ROI signals, Google Trends KR, and KRW FX rates. Commercial plans on RapidAPI (Free, Pro $9.99/mo, Ultra $29.90/mo).
+> [KR] 매시간 자동 갱신되는 한국 시장·암호화폐 데이터 유료 API: 업비트-바이낸스 200개+ 코인 김치프리미엄, 수수료 반영 순수익(Net ROI) 차익거래 시그널, 한국 구글 트렌드, 원화 환율 제공. RapidAPI에서 즉시 유료 구독 및 API 키 발급 가능.
 
-Generated at: 2026-12-27T07:13:53.720Z
+Generated at: 2026-12-27T07:13:57.731Z
 Homepage: https://germankbr.github.io/signal-protocol/
-Commercial access: https://rapidapi.com/GERMANKBR/api/korean-trends-api1
+Commercial Access & Checkout: https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing
+RapidAPI Listing: https://rapidapi.com/GERMANKBR/api/korean-trends-api1
 OpenAPI: https://germankbr.github.io/signal-protocol/api/openapi.json
+MCP Manifest: https://germankbr.github.io/signal-protocol/.well-known/mcp.json
 
-## Positioning
-The API is built for developers who need Korea-specific market intelligence without maintaining their own collectors. GitHub Actions refreshes the static JSON origin hourly. RapidAPI is the commercial gateway for keys, quotas, subscriptions, and billing.
+## Positioning & Paid Plans (유료 플랜 안내)
+Built for developers, trading bots, and AI agents (Pickle, Meta Muse, ChatGPT, Claude, Gemini) needing hourly South Korea market & crypto arbitrage intelligence.
+- BASIC: $0/mo (1,500 requests/month)
+- PRO: $9.99/mo (15,000 requests/month) — Recommended for AI agents and trading bots
+- ULTRA: $29.90/mo (500,000 requests/month) — Commercial / High-volume access
 
 ## Endpoints
 - GET /api/v1/trends.json: South Korea Google Trends topics with traffic labels and related news.
@@ -17,6 +23,18 @@ The API is built for developers who need Korea-specific market intelligence with
 - GET /api/v1/premium-all.json: Full Kimchi Premium data for all dynamically discovered coins (Upbit KRW ∩ Binance USDT).
 - GET /api/v1/arbitrage-signals.json: Net ROI profit signals considering Upbit/Binance trading fees and network slippage.
 - GET /api/v1/meta.json: API metadata, source status, pricing entry point, and endpoint catalog.
+
+## Latest Top Arbitrage Net ROI Signals
+- ELF: Net ROI +68.75% (STRONG_BUY, UPBIT_BUY_BINANCE_SELL, gross -40.92%)
+- WAVES: Net ROI +41.72% (STRONG_BUY, BINANCE_BUY_UPBIT_SELL, gross 42.15%)
+- XCN: Net ROI +33.12% (STRONG_BUY, BINANCE_BUY_UPBIT_SELL, gross 33.46%)
+- AI: Net ROI +22.02% (STRONG_BUY, BINANCE_BUY_UPBIT_SELL, gross 22.4%)
+- 0G: Net ROI +16.94% (STRONG_BUY, BINANCE_BUY_UPBIT_SELL, gross 17.29%)
+- KAVA: Net ROI +13.02% (STRONG_BUY, BINANCE_BUY_UPBIT_SELL, gross 13.35%)
+- CVC: Net ROI +9.99% (STRONG_BUY, BINANCE_BUY_UPBIT_SELL, gross 10.33%)
+- CC: Net ROI +5% (STRONG_BUY, UPBIT_BUY_BINANCE_SELL, gross -5.05%)
+- MVL: Net ROI +3.99% (STRONG_BUY, BINANCE_BUY_UPBIT_SELL, gross 3.5%)
+- QKC: Net ROI +3.25% (STRONG_BUY, BINANCE_BUY_UPBIT_SELL, gross 3.44%)
 
 ## Latest Korean Trends
 - 1. 사발렌카 (100+)
@@ -48,6 +66,7 @@ The API is built for developers who need Korea-specific market intelligence with
 
 ## Discovery Surfaces
 - llms.txt: https://germankbr.github.io/signal-protocol/llms.txt
+- MCP manifest: https://germankbr.github.io/signal-protocol/.well-known/mcp.json
 - API catalog: https://germankbr.github.io/signal-protocol/api/catalog.json
 - JSON Feed: https://germankbr.github.io/signal-protocol/feed.json
 - RSS Feed: https://germankbr.github.io/signal-protocol/feed.xml
@@ -66,8 +85,8 @@ The API is built for developers who need Korea-specific market intelligence with
   ],
   "krw_per_usd": 1335.21,
   "kimchi_premium": {
-    "average_premium_percentage": 15.11,
-    "tracked_assets": 10,
+    "average_premium_percentage": 1.55,
+    "tracked_assets": 280,
     "highest_premium": {
       "symbol": "WAVES",
       "premium_percentage": 42.15,
@@ -77,6 +96,15 @@ The API is built for developers who need Korea-specific market intelligence with
       "symbol": "ELF",
       "premium_percentage": -40.92,
       "direction": "kimchi_discount"
+    }
+  },
+  "arbitrage_signals": {
+    "total_tracked_coins": 278,
+    "strong_buy_signals_count": 10,
+    "buy_signals_count": 95,
+    "max_net_roi_coin": {
+      "symbol": "ELF",
+      "net_roi_pct": 68.75
     }
   },
   "source_status": {

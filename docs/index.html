@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hourly South Korea market data API for Korean trends, KRW FX rates, and crypto Kimchi Premium. Available through RapidAPI.">
+  <meta name="description" content="Hourly South Korea market intelligence & 200+ coin Kimchi Premium / Net ROI arbitrage signals API (김치프리미엄·업비트 바이낸스 차익거래 시그널·한국 트렌드 유료 API). Subscribe via RapidAPI for AI agents (Pickle, Meta Muse, Claude, ChatGPT) and bots.">
+  <meta name="keywords" content="Kimchi Premium API, Upbit Binance Arbitrage API, Net ROI Signals, Korean Trends API, KRW FX API, RapidAPI, AI Agent API, MCP, 김치프리미엄 API, 업비트 바이낸스 차익거래, 피클 AI, 메타 뮤즈">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://germankbr.github.io/signal-protocol/">
   <link rel="alternate" title="Korean Market API JSON Feed" type="application/feed+json" href="https://germankbr.github.io/signal-protocol/feed.json">
   <link rel="alternate" title="Korean Market API RSS Feed" type="application/rss+xml" href="https://germankbr.github.io/signal-protocol/feed.xml">
   <link rel="alternate" title="Korean Market API Atom Feed" type="application/atom+xml" href="https://germankbr.github.io/signal-protocol/atom.xml">
   <link rel="openapi" type="application/json" href="https://germankbr.github.io/signal-protocol/api/openapi.json">
+  <link rel="mcp" type="application/json" href="https://germankbr.github.io/signal-protocol/.well-known/mcp.json">
   <link rel="llms" type="text/markdown" href="https://germankbr.github.io/signal-protocol/llms.txt">
   <link rel="icon" type="image/svg+xml" href="https://germankbr.github.io/signal-protocol/icon.svg">
   <meta property="og:title" content="Korean Market & Crypto Trends API">
@@ -27,34 +29,67 @@
         {
           "@type": "SoftwareApplication",
           "name": "Korean Market & Crypto Trends API",
+          "alternateName": "한국 시장 트렌드 & 김치프리미엄 차익거래 시그널 API",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "Web",
-          "description": "Hourly South Korea market data API for Google Trends topics, KRW exchange rates, and crypto Kimchi Premium spreads.",
+          "softwareVersion": "3.5.0",
+          "description": "Hourly South Korea market data & crypto arbitrage API: 200+ coin Upbit vs Binance Kimchi Premium spreads, fee-adjusted Net ROI arbitrage signals, Google Trends KR topics, and KRW exchange rates. Ready for AI agents (Pickle, Meta Muse, ChatGPT, Claude, Gemini, MCP).",
           "url": "https://germankbr.github.io/signal-protocol/",
           "sameAs": [
             "https://rapidapi.com/GERMANKBR/api/korean-trends-api1",
+            "https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing",
             "https://github.com/GERMANKBR/signal-protocol"
           ],
           "featureList": [
+            "Fee-adjusted Net ROI crypto arbitrage signals (STRONG_BUY / BUY)",
+            "200+ coin dynamic Upbit KRW vs Binance USDT Kimchi Premium spreads",
             "South Korea Google Trends topics",
             "KRW exchange rates",
-            "Upbit versus Binance Kimchi Premium spreads",
-            "OpenAPI schema",
-            "Machine-readable feeds"
+            "OpenAPI 3.0 & MCP discovery manifest for AI agents"
           ],
-          "offers": {
-            "@type": "Offer",
-            "price": "9.99",
-            "priceCurrency": "USD",
-            "url": "https://rapidapi.com/GERMANKBR/api/korean-trends-api1"
-          }
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "BASIC Plan",
+              "price": "0.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing"
+            },
+            {
+              "@type": "Offer",
+              "name": "PRO Plan (Recommended for AI Agents & Bots)",
+              "price": "9.99",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing"
+            },
+            {
+              "@type": "Offer",
+              "name": "ULTRA Plan (High-Volume Commercial)",
+              "price": "29.90",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing"
+            }
+          ]
         },
         {
           "@type": "Dataset",
-          "name": "Korean Market API Hourly Snapshot",
-          "description": "Hourly JSON snapshots for Korean trends, KRW exchange rates, and Kimchi Premium data.",
+          "name": "Korean Market & Arbitrage API Hourly Snapshot",
+          "description": "Hourly JSON snapshots for 200+ coin Kimchi Premium, fee-adjusted Net ROI arbitrage signals, Korean trends, and KRW exchange rates.",
           "url": "https://germankbr.github.io/signal-protocol/api/catalog.json",
           "distribution": [
+            {
+              "@type": "DataDownload",
+              "encodingFormat": "application/json",
+              "contentUrl": "https://germankbr.github.io/signal-protocol/api/v1/arbitrage-signals.json"
+            },
+            {
+              "@type": "DataDownload",
+              "encodingFormat": "application/json",
+              "contentUrl": "https://germankbr.github.io/signal-protocol/api/v1/premium-all.json"
+            },
             {
               "@type": "DataDownload",
               "encodingFormat": "application/json",

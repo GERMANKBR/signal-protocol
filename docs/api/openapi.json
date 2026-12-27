@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Korean Market & Crypto Trends API",
-    "version": "3.0.0",
-    "description": "Hourly South Korea market intelligence API: Google Trends KR topics, KRW exchange rates, and crypto Kimchi Premium for 197+ dynamically discovered coins across Upbit and Binance.",
+    "version": "3.5.0",
+    "description": "Hourly South Korea market intelligence & arbitrage API: Google Trends KR topics, KRW exchange rates, full Kimchi Premium (200+ Upbit/Binance coins), and fee-adjusted Net ROI arbitrage signals. Subscribe via RapidAPI for commercial access (Basic Free, Pro $9.99/mo, Ultra $29.90/mo).",
     "contact": {
       "name": "GERMANKBR",
       "url": "https://rapidapi.com/GERMANKBR/api/korean-trends-api1"
@@ -93,12 +93,13 @@
             }
           }
         }
+      }
     },
     "/api/v1/premium-all.json": {
       "get": {
         "operationId": "getFullKimchiPremium",
         "summary": "Get full Kimchi Premium for all discovered coins",
-        "description": "Returns Kimchi Premium data for all dynamically discovered coins that overlap between Upbit KRW and Binance USDT markets (~197+ coins).",
+        "description": "Returns Kimchi Premium data for all dynamically discovered coins that overlap between Upbit KRW and Binance USDT markets (200+ coins).",
         "tags": ["Crypto"],
         "responses": {
           "200": {
@@ -106,6 +107,24 @@
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/PremiumAllResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/arbitrage-signals.json": {
+      "get": {
+        "operationId": "getArbitrageSignals",
+        "summary": "Get fee-adjusted Net ROI arbitrage signals",
+        "description": "Returns bi-directional Upbit/Binance arbitrage signals ranked by Net ROI (%) after deducting trading fees (Upbit 0.05%, Binance 0.10%) and estimated network slippage (0.15%). Includes STRONG_BUY and BUY grades.",
+        "tags": ["Arbitrage"],
+        "responses": {
+          "200": {
+            "description": "Arbitrage profit signals response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ArbitrageSignalsResponse" }
               }
             }
           }
@@ -342,7 +361,6 @@
             }
           }
         }
-      }
       },
       "PremiumAllResponse": {
         "allOf": [
@@ -381,12 +399,54 @@
             }
           }
         ]
+      },
+      "ArbitrageSignalsResponse": {
+        "type": "object",
+        "required": ["status", "endpoint", "updated_at", "summary", "signals"],
+        "properties": {
+          "status": { "type": "string", "enum": ["ok", "partial"] },
+          "api": { "type": "string", "example": "Arbitrage Profit Signal API" },
+          "endpoint": { "type": "string", "example": "/api/v1/arbitrage-signals.json" },
+          "description": { "type": "string" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "total_tracked_coins": { "type": "integer" },
+              "strong_buy_signals_count": { "type": "integer" },
+              "buy_signals_count": { "type": "integer" },
+              "max_net_roi_coin": {
+                "type": "object",
+                "nullable": true,
+                "properties": {
+                  "symbol": { "type": "string" },
+                  "net_roi_pct": { "type": "number" }
+                }
+              }
+            }
+          },
+          "signals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "symbol": { "type": "string" },
+                "gross_premium_pct": { "type": "number" },
+                "net_roi_pct": { "type": "number" },
+                "signal_grade": { "type": "string", "enum": ["STRONG_BUY", "BUY", "NEUTRAL"] },
+                "recommended_strategy": { "type": "string", "enum": ["BINANCE_BUY_UPBIT_SELL", "UPBIT_BUY_BINANCE_SELL"] },
+                "direction": { "type": "string" }
+              }
+            }
+          }
+        }
       }
     }
   },
   "tags": [
     { "name": "Trends" },
     { "name": "Crypto" },
+    { "name": "Arbitrage" },
     { "name": "Rates" },
     { "name": "Metadata" }
   ]
