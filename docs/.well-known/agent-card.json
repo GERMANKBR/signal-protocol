@@ -1,0 +1,104 @@
+{
+  "$schema": "https://a2a-protocol.org/schemas/agent-card.v1.json",
+  "name": "K-Pulse & Solana Shield Agent",
+  "description": "Autonomous AI data & security agent serving real-time South Korea Kimchi Premium/FX/Trends, multi-CEX funding rate arb, and Solana token rugpull audits via Solana Mainnet USDC x402 micropayments ($0.002-$0.005/call) and Streamable HTTP MCP.",
+  "version": "1.1.0",
+  "protocolVersion": "1.0",
+  "updatedAt": "2026-12-27T14:38:08.586Z",
+  "url": "https://traveller-contacted-premises-karma.trycloudflare.com",
+  "provider": {
+    "organization": "K-Pulse & Signal Protocol",
+    "url": "https://germankbr.github.io/signal-protocol/"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://traveller-contacted-premises-karma.trycloudflare.com/mcp",
+      "protocolBinding": "MCP-STREAMABLE-HTTP",
+      "protocolVersion": "2025-03-26"
+    },
+    {
+      "url": "https://traveller-contacted-premises-karma.trycloudflare.com/openapi.json",
+      "protocolBinding": "HTTP-REST-X402",
+      "protocolVersion": "2.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://github.com/google-a2a/a2a-x402/v0.1",
+        "description": "Solana Mainnet USDC x402 v2 micropayments.",
+        "required": true
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "kr_kimchi_premium",
+      "name": "kr_kimchi_premium ($0.003 USDC)",
+      "description": "Real-time Upbit KRW vs Binance/OKX/Gate USDT Kimchi Premium across 200+ coins with net arbitrage signals.",
+      "tags": [
+        "x402",
+        "solana-usdc",
+        "crypto",
+        "korea"
+      ]
+    },
+    {
+      "id": "kr_market_pulse",
+      "name": "kr_market_pulse ($0.005 USDC)",
+      "description": "Real-time South Korea sentiment index (0-100), Upbit top-15 volume coins, 10-currency KRW FX, and Google Trends KR.",
+      "tags": [
+        "x402",
+        "solana-usdc",
+        "crypto",
+        "korea"
+      ]
+    },
+    {
+      "id": "cex_funding_opportunities",
+      "name": "cex_funding_opportunities ($0.004 USDC)",
+      "description": "Live Binance, Bybit & OKX delta-neutral perpetual funding rate APY, basis spread, and fee break-even days.",
+      "tags": [
+        "x402",
+        "solana-usdc",
+        "crypto",
+        "korea"
+      ]
+    },
+    {
+      "id": "solana_token_audit",
+      "name": "solana_token_audit ($0.005 USDC)",
+      "description": "Pre-trade Solana SPL/Token-2022 rugpull & honeypot audit: authorities, top-10 concentration, DEX liquidity, Jupiter round-trip simulation.",
+      "tags": [
+        "x402",
+        "solana-usdc",
+        "crypto",
+        "korea"
+      ]
+    },
+    {
+      "id": "solana_fee_oracle",
+      "name": "solana_fee_oracle ($0.002 USDC)",
+      "description": "Live 100-block Solana mainnet priority fee percentiles (P25-P99), congestion level, and optimal slippage bps.",
+      "tags": [
+        "x402",
+        "solana-usdc",
+        "crypto",
+        "korea"
+      ]
+    },
+    {
+      "id": "solana_wallet_intel",
+      "name": "solana_wallet_intel ($0.005 USDC)",
+      "description": "Solana wallet SOL balance, SPL/Token-2022 holdings, empty accounts & reclaimable rent SOL.",
+      "tags": [
+        "x402",
+        "solana-usdc",
+        "crypto",
+        "korea"
+      ]
+    }
+  ]
+}

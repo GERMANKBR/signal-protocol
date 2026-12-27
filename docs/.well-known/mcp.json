@@ -1,14 +1,33 @@
 {
   "schema_version": "1.0",
-  "name": "korean-market-crypto-arbitrage-api",
-  "title": "Korean Market & Crypto Trends API",
+  "name": "io.github.GERMANKBR/k-pulse-x402-gateway",
+  "title": "Korean Market & Crypto Trends API + Solana Shield (x402 MCP)",
   "title_ko": "한국 시장 트렌드 & 김치프리미엄 차익거래 시그널 API",
-  "description": "Hourly South Korea market intelligence & crypto arbitrage API: 200+ coin Kimchi Premium spreads (Upbit vs Binance), fee-adjusted Net ROI signals, Google Trends KR, and KRW FX rates. Commercial plans on RapidAPI (Free, Pro $9.99/mo, Ultra $29.90/mo).",
+  "description": "Hourly South Korea market intelligence & crypto arbitrage API: 200+ coin Kimchi Premium spreads (Upbit vs Binance), fee-adjusted Net ROI signals, Google Trends KR, and KRW FX rates. Commercial plans on RapidAPI (Free, Pro $9.99/mo, Ultra $29.90/mo). Also available with zero-signup Solana Mainnet USDC x402 micropayments ($0.002-$0.005/call) over Streamable HTTP MCP.",
   "description_ko": "매시간 자동 갱신되는 한국 시장·암호화폐 데이터 유료 API: 업비트-바이낸스 200개+ 코인 김치프리미엄, 수수료 반영 순수익(Net ROI) 차익거래 시그널, 한국 구글 트렌드, 원화 환율 제공. RapidAPI에서 즉시 유료 구독 및 API 키 발급 가능.",
   "updated_at": "2026-12-27T14:38:08.586Z",
   "homepage_url": "https://germankbr.github.io/signal-protocol/",
-  "openapi_url": "https://germankbr.github.io/signal-protocol/api/openapi.json",
+  "openapi_url": "https://traveller-contacted-premises-karma.trycloudflare.com/openapi.json",
   "gateway_base_url": "https://korean-trends-api1.p.rapidapi.com",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://traveller-contacted-premises-karma.trycloudflare.com/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://traveller-contacted-premises-karma.trycloudflare.com/mcp"
+    }
+  ],
+  "paymentProtocol": {
+    "type": "x402-mcp",
+    "version": 2,
+    "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+    "asset": "USDC",
+    "assetMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "payTo": "6igMDXB11k6tSgY1M75Kjd9AATJEaNi4BTAQL65qA7Y3",
+    "facilitator": "https://facilitator.payai.network"
+  },
   "authentication": {
     "type": "apiKey",
     "in": "header",
@@ -43,28 +62,53 @@
   ],
   "tools": [
     {
-      "name": "get_arbitrage_signals",
-      "description": "Get fee-adjusted Upbit vs Binance Net ROI arbitrage signals (STRONG_BUY / BUY) across 200+ coins.",
+      "name": "get_free_market_preview",
+      "price": "FREE",
+      "description": "Get live BTC/ETH/SOL Korea Kimchi Premium & USD/KRW FX preview.",
       "method": "GET",
-      "path": "/api/v1/arbitrage-signals.json"
+      "path": "/api/v1/free/preview"
     },
     {
-      "name": "get_full_kimchi_premium",
-      "description": "Get complete Kimchi Premium spreads for all dynamically discovered Upbit KRW & Binance USDT coins.",
+      "name": "kr_kimchi_premium",
+      "price": "$0.003 USDC",
+      "description": "Real-time Upbit KRW vs Binance/OKX/Gate USDT Kimchi Premium across 200+ coins with net arbitrage signals.",
       "method": "GET",
-      "path": "/api/v1/premium-all.json"
+      "path": "/api/v1/kr/kimchi-premium"
     },
     {
-      "name": "get_korean_trends",
-      "description": "Get hourly South Korea Google Trends topics with traffic and news.",
+      "name": "kr_market_pulse",
+      "price": "$0.005 USDC",
+      "description": "Real-time South Korea sentiment index (0-100), Upbit top-15 volume coins, 10-currency KRW FX, and Google Trends KR.",
       "method": "GET",
-      "path": "/api/v1/trends.json"
+      "path": "/api/v1/kr/market-pulse"
     },
     {
-      "name": "get_krw_rates",
-      "description": "Get KRW exchange rates against USD, EUR, JPY, CNY, GBP, and major currencies.",
+      "name": "cex_funding_opportunities",
+      "price": "$0.004 USDC",
+      "description": "Live Binance, Bybit & OKX delta-neutral perpetual funding rate APY, basis spread, and fee break-even days.",
       "method": "GET",
-      "path": "/api/v1/rates.json"
+      "path": "/api/v1/cex/funding-opportunities"
+    },
+    {
+      "name": "solana_token_audit",
+      "price": "$0.005 USDC",
+      "description": "Pre-trade Solana SPL/Token-2022 rugpull & honeypot audit: authorities, top-10 concentration, DEX liquidity, Jupiter round-trip simulation.",
+      "method": "GET",
+      "path": "/api/v1/solana/token-audit"
+    },
+    {
+      "name": "solana_fee_oracle",
+      "price": "$0.002 USDC",
+      "description": "Live 100-block Solana mainnet priority fee percentiles (P25-P99), congestion level, and optimal slippage bps.",
+      "method": "GET",
+      "path": "/api/v1/solana/fee-oracle"
+    },
+    {
+      "name": "solana_wallet_intel",
+      "price": "$0.005 USDC",
+      "description": "Solana wallet SOL balance, SPL/Token-2022 holdings, empty accounts & reclaimable rent SOL.",
+      "method": "GET",
+      "path": "/api/v1/solana/wallet-intel"
     }
   ]
 }
