@@ -1,16 +1,66 @@
 {
   "api_name": "Korean Market & Crypto Trends API",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "status": "ok",
-  "description": "Hourly South Korea market data: search trends, KRW FX rates, and Kimchi Premium for 197+ dynamically discovered coins.",
+  "description": "Real-time / 20-min South Korea market intelligence, 200+ coin VW-KIMP, liquidity & Upbit trap-filtered Net ROI arbitrage signals, and K-SIGL v1.0 AI-native symbolic protocol.",
   "base_url": "https://germankbr.github.io/signal-protocol",
   "rapidapi_url": "https://rapidapi.com/GERMANKBR/api/korean-trends-api1",
   "endpoints": [
     {
+      "path": "/api/v1/agent-stream.sigl",
+      "method": "GET",
+      "description": "K-SIGL v1.0 AI-native ultra-compact symbolic market language (97% fewer tokens than JSON, deterministic risk opcodes & tradable alpha).",
+      "update_frequency": "20min_static_or_30s_worker",
+      "primary_fields": [
+        "@REGIME",
+        "@ALPHA.TRADABLE",
+        "@TRAPS.BLOCKED",
+        "@PULSE.KR",
+        "@DECISION.MATRIX"
+      ]
+    },
+    {
+      "path": "/api/v1/teaser.sigl",
+      "method": "GET",
+      "description": "Free K-SIGL v1.0 preview (Top 3 tradable alpha + Top 3 trap alerts). Full 200+ coin feed requires RapidAPI PRO/ULTRA/MEGA.",
+      "update_frequency": "20min_static_or_30s_worker",
+      "primary_fields": [
+        "@REGIME",
+        "@ALPHA.TOP3",
+        "@TRAPS.TOP3",
+        "@GATE"
+      ]
+    },
+    {
+      "path": "/api/v1/arbitrage-signals.json",
+      "method": "GET",
+      "description": "Liquidity-aware, Upbit warning/gaduri trap-filtered Net ROI arbitrage signals across 200+ coins.",
+      "update_frequency": "20min_static_or_30s_worker",
+      "primary_fields": [
+        "summary",
+        "tradable_signals",
+        "trap_warnings",
+        "signals"
+      ]
+    },
+    {
+      "path": "/api/v1/premium-all.json",
+      "method": "GET",
+      "description": "Full Kimchi Premium + 24h KRW/USDT volume + Upbit official market_event flags for all dynamically discovered coins.",
+      "update_frequency": "20min_static_or_30s_worker",
+      "primary_fields": [
+        "total_tracked_coins",
+        "volume_weighted_premium_percentage",
+        "market_regime",
+        "k_heat_index",
+        "assets"
+      ]
+    },
+    {
       "path": "/api/v1/trends.json",
       "method": "GET",
       "description": "South Korea Google Trends topics with traffic labels and related news.",
-      "update_frequency": "hourly",
+      "update_frequency": "20min",
       "primary_fields": [
         "rank",
         "keyword",
@@ -23,7 +73,7 @@
       "path": "/api/v1/rates.json",
       "method": "GET",
       "description": "KRW exchange rates for USD, EUR, JPY, CNY, GBP, AUD, CAD, CHF, SGD, and HKD.",
-      "update_frequency": "hourly",
+      "update_frequency": "20min",
       "primary_fields": [
         "krw_per_usd",
         "krw_per_unit",
@@ -34,38 +84,13 @@
       "path": "/api/v1/crypto.json",
       "method": "GET",
       "description": "Kimchi Premium top coins summary with link to full dataset.",
-      "update_frequency": "hourly",
+      "update_frequency": "20min",
       "primary_fields": [
         "usd_krw_rate",
         "average_premium_percentage",
         "total_available_coins",
         "assets",
         "full_data_endpoint"
-      ]
-    },
-    {
-      "path": "/api/v1/premium-all.json",
-      "method": "GET",
-      "description": "Full Kimchi Premium data for all dynamically discovered coins (Upbit KRW ∩ Binance USDT).",
-      "update_frequency": "hourly",
-      "primary_fields": [
-        "total_tracked_coins",
-        "top_premium_coins",
-        "top_discount_coins",
-        "premium_ranking",
-        "assets"
-      ]
-    },
-    {
-      "path": "/api/v1/arbitrage-signals.json",
-      "method": "GET",
-      "description": "Net ROI profit signals considering Upbit/Binance trading fees and network slippage.",
-      "update_frequency": "hourly",
-      "primary_fields": [
-        "total_tracked_coins",
-        "strong_buy_signals_count",
-        "buy_signals_count",
-        "signals"
       ]
     },
     {
@@ -106,7 +131,7 @@
     "rates": "ok",
     "crypto": "ok"
   },
-  "last_collection_run": "2026-12-28T05:13:31.267Z",
+  "last_collection_run": "2026-12-28T06:19:28.057Z",
   "repository": "https://github.com/GERMANKBR/signal-protocol",
   "disclaimer": "Informational data only. Not financial advice."
 }

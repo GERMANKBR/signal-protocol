@@ -1,12 +1,12 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Korean Market & Crypto Trends API",
-    "version": "3.5.0",
-    "description": "Hourly South Korea market intelligence & arbitrage API: Google Trends KR topics, KRW exchange rates, full Kimchi Premium (200+ Upbit/Binance coins), and fee-adjusted Net ROI arbitrage signals. Subscribe via RapidAPI for commercial access (Basic Free 100 req/mo Hard Limit, Pro $9.99/mo, Ultra $29.90/mo, Mega $99.00/mo).",
+    "title": "Korean Market & Crypto Trends API (K-SIGL v1.0)",
+    "version": "4.0.0",
+    "description": "20-min / Real-Time (30s Edge) South Korea market intelligence & arbitrage API: K-SIGL v1.0 AI-native symbolic wire stream (97% fewer tokens), liquidity & Upbit warning/gaduri trap-filtered Net ROI arbitrage signals (200+ coins), Google Trends KR, and KRW FX rates. Commercial access via RapidAPI (Basic Free 100 req/mo Hard Limit, Pro $9.99/mo, Ultra $29.90/mo, Mega $99.00/mo).",
     "contact": {
       "name": "GERMANKBR",
-      "url": "https://rapidapi.com/GERMANKBR/api/korean-trends-api1"
+      "url": "https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing"
     },
     "license": {
       "name": "MIT"
@@ -15,14 +15,46 @@
   "servers": [
     {
       "url": "https://korean-trends-api1.p.rapidapi.com",
-      "description": "RapidAPI gateway"
-    },
-    {
-      "url": "https://germankbr.github.io/signal-protocol",
-      "description": "GitHub Pages origin"
+      "description": "RapidAPI commercial gateway (x-rapidapi-key required)"
     }
   ],
   "paths": {
+    "/api/v1/agent-stream.sigl": {
+      "get": {
+        "operationId": "getAgentSiglStream",
+        "summary": "Get K-SIGL v1.0 AI-native ultra-compact market stream (200+ coins)",
+        "description": "Returns the entire Korean crypto market regime (VW-KIMP, K-Heat), liquidity-tiered tradable arbitrage signals, blocked Upbit warning/gaduri traps, FX, and Trends in K-SIGL v1.0 symbolic notation (~97% fewer tokens than JSON).",
+        "tags": ["AI-Native SIGL"],
+        "responses": {
+          "200": {
+            "description": "K-SIGL v1.0 symbolic stream",
+            "content": {
+              "text/plain": {
+                "schema": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teaser.sigl": {
+      "get": {
+        "operationId": "getAgentSiglTeaser",
+        "summary": "Get free K-SIGL v1.0 preview (Top 3 Tradable + Top 3 Traps)",
+        "description": "Returns a free preview of K-SIGL v1.0 showing market regime, Top 3 tradable coins, and Top 3 blocked Upbit warning/gaduri traps.",
+        "tags": ["AI-Native SIGL"],
+        "responses": {
+          "200": {
+            "description": "K-SIGL v1.0 teaser stream",
+            "content": {
+              "text/plain": {
+                "schema": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/trends.json": {
       "get": {
         "operationId": "getKoreanTrends",
@@ -444,6 +476,7 @@
     }
   },
   "tags": [
+    { "name": "AI-Native SIGL" },
     { "name": "Trends" },
     { "name": "Crypto" },
     { "name": "Arbitrage" },

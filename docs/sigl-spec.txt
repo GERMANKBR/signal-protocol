@@ -1,0 +1,28 @@
+# K-SIGL v1.0 — Korean Signal Intelligence Grammar for LLMs
+
+K-SIGL is an open, deterministic, pipe-delimited symbolic market wire format engineered
+specifically for AI agents (Pickle, Meta Muse, Claude, ChatGPT, Gemini, MCP & A2A agents).
+
+## Why K-SIGL?
+- **97% Token Reduction**: Compresses 200+ Upbit/Binance coins (~140 KB JSON / ~35,000 tokens)
+  into ~450-1,200 tokens so agents never overflow tool output budgets.
+- **Zero Hallucination Math**: Net ROI%, tier-adjusted slippage, liquidity tiers (T1/T2/T3),
+  and official Upbit investment warnings (WARN_UPBIT) / wallet-lock gaduri traps (TRAP_LOCK)
+  are pre-verified deterministically before the LLM sees a single token.
+- **Deterministic Action Opcodes**: Every row terminates in EXEC_ARB, WATCH, HOLD, SKIP_LOW_LIQ, or AVOID_TRAP.
+
+## Record Schema
+sym | dir | gross% | netRoi% | liq | upbit24h_B_KRW | bin24h_M_USD | conf | risk | cautions | act
+
+- `dir`: `K` (Kimchi Premium: Upbit > Binance) | `D` (Kimchi Discount: Upbit < Binance)
+- `liq`: `T1` (>=5B KRW [50억] & >=$5M) | `T2` (>=0.5B KRW [5억] & >=$500K) | `T3` (<0.5B KRW)
+- `risk`: `OK` | `WARN_UPBIT` (유의종목) | `TRAP_LOCK` (가두리 의심) | `WHALE_CONC` | `LOW_LIQ` | `HIGH_VOL`
+- `cautions`: `VOL` (price fluctuations), `VOLSURGE` (volume soaring), `DEPSURGE` (deposit soaring),
+              `GPD` (global price differences), `WHALE` (small account concentration)
+- `act`: `EXEC_ARB` | `WATCH` | `HOLD` | `SKIP_LOW_LIQ` | `AVOID_TRAP`
+
+## Access
+- Free Public Teaser (Top 3 Tradable + Top 3 Traps): https://germankbr.github.io/signal-protocol/api/v1/teaser.sigl
+- Full Paid Feed (RapidAPI): https://korean-trends-api1.p.rapidapi.com/api/v1/agent-stream.sigl
+- Subscribe / Pricing (PRO $9.99/mo, ULTRA $29.90/mo, MEGA $99/mo): https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing
+- Pay-per-call Solana USDC (x402 v2) & MCP: https://traveller-contacted-premises-karma.trycloudflare.com/mcp

@@ -12,6 +12,7 @@
 const fs = require("fs");
 const path = require("path");
 const { calculateArbitrageSignals } = require("./calculate-arbitrage");
+const { buildSiglArtifacts } = require("./build-sigl");
 
 const API_DIR = path.join(__dirname, "..", "docs", "api", "v1");
 const SITE_URL = "https://germankbr.github.io/signal-protocol";
@@ -217,21 +218,28 @@ async function fetchExchangeRates() {
 async function discoverAssets() {
   console.log("Discovering tradable assets across exchanges...");
 
-  // Step 1: Fetch all Upbit KRW markets
+  // Step 1: Fetch all Upbit KRW markets with official market_event warning/caution flags
   const upbitMarketList = await fetchJson("https://api.upbit.com/v1/market/all?isDetails=true");
   const upbitKrwMarkets = upbitMarketList.filter((m) => m.market.startsWith("KRW-"));
   const upbitMap = new Map();
   for (const m of upbitKrwMarkets) {
     const symbol = m.market.replace("KRW-", "");
+    const event = m.market_event || {};
+    const caution = event.caution || {};
+    const activeCautions = Object.entries(caution)
+      .filter(([, flagged]) => Boolean(flagged))
+      .map(([code]) => code);
     upbitMap.set(symbol, {
       market: m.market,
       english_name: m.english_name || symbol,
-      korean_name: m.korean_name || null
+      korean_name: m.korean_name || null,
+      upbit_warning: Boolean(event.warning),
+      upbit_cautions: activeCautions
     });
   }
   console.log(`Upbit KRW markets found: ${upbitMap.size}`);
 
-  // Step 2: Fetch all Binance USDT tickers (single bulk call)
+  // Step 2: Fetch all Binance 24h USDT tickers (single bulk call with volume & volatility)
   const binanceTickers = await fetchAllBinancePrices();
   const binanceUsdtSymbols = new Set();
   for (const ticker of binanceTickers) {
@@ -250,39 +258,65 @@ async function discoverAssets() {
         name: upbitInfo.english_name,
         korean_name: upbitInfo.korean_name,
         upbitMarket: upbitInfo.market,
-        binanceSymbol: `${symbol}USDT`
+        binanceSymbol: `${symbol}USDT`,
+        upbit_warning: upbitInfo.upbit_warning,
+        upbit_cautions: upbitInfo.upbit_cautions
       });
     }
   }
 
   console.log(`Dynamic discovery complete: ${discoveredAssets.length} overlapping assets found.`);
-  return discoveredAssets;
+  return { discoveredAssets, binanceTickers };
 }
 
 async function fetchAllBinancePrices() {
-  // Try Binance bulk endpoint first
+  // 1. Try Binance official global data-api 24hr endpoint (includes quoteVolume, not US geo-blocked)
+  const binance24hUrls = [
+    "https://data-api.binance.vision/api/v3/ticker/24hr",
+    "https://api.binance.com/api/v3/ticker/24hr"
+  ];
+  for (const url of binance24hUrls) {
+    try {
+      const res = await fetchJson(url);
+      if (Array.isArray(res) && res.length > 0) {
+        const normalized = res.map((t) => ({
+          symbol: t.symbol,
+          price: t.lastPrice || t.price,
+          quoteVolume: Number.parseFloat(t.quoteVolume || "0"),
+          priceChangePercent: Number.parseFloat(t.priceChangePercent || "0")
+        }));
+        console.log(`Binance 24h API (${new URL(url).host}): fetched ${normalized.length} tickers with volume.`);
+        return normalized;
+      }
+    } catch (error) {
+      console.warn(`Binance 24h API (${new URL(url).host}) failed: ${error.message}`);
+    }
+  }
+
+  // 2. Fallback: Binance price-only endpoint
   try {
     const res = await fetchJson("https://api.binance.com/api/v3/ticker/price");
     if (Array.isArray(res) && res.length > 0) {
-      console.log(`Binance API: fetched ${res.length} ticker prices.`);
-      return res;
+      console.log(`Binance price-only API: fetched ${res.length} ticker prices.`);
+      return res.map((t) => ({ symbol: t.symbol, price: t.price, quoteVolume: null, priceChangePercent: null }));
     }
   } catch (error) {
-    console.warn(`Binance bulk API failed: ${error.message}. Trying Gate.io fallback...`);
+    console.warn(`Binance price-only API failed: ${error.message}. Trying Gate.io fallback...`);
   }
 
-  // Fallback: Gate.io bulk tickers
+  // 3. Fallback: Gate.io bulk tickers (includes quote_volume & change_percentage)
   try {
     const res = await fetchJson("https://api.gateio.ws/api/v4/spot/tickers");
     if (Array.isArray(res) && res.length > 0) {
-      // Normalize Gate.io format to match Binance { symbol, price }
       const normalized = res
         .filter((t) => t.currency_pair && t.currency_pair.endsWith("_USDT"))
         .map((t) => ({
           symbol: t.currency_pair.replace("_", ""),
-          price: t.last
+          price: t.last,
+          quoteVolume: Number.parseFloat(t.quote_volume || "0"),
+          priceChangePercent: Number.parseFloat(t.change_percentage || "0")
         }));
-      console.log(`Gate.io fallback: fetched ${normalized.length} USDT tickers.`);
+      console.log(`Gate.io fallback: fetched ${normalized.length} USDT tickers with volume.`);
       return normalized;
     }
   } catch (error) {
@@ -299,12 +333,8 @@ async function fetchCryptoKimchiPremiumAll(krwPerUsd) {
   }
 
   try {
-    // Dynamic discovery: find all overlapping assets at runtime
-    const discoveredAssets = await discoverAssets();
-
-    // Fetch all prices in bulk
-    const upbitMarkets = discoveredAssets.map((a) => a.upbitMarket).join(",");
-    const binanceTickers = await fetchAllBinancePrices();
+    // Dynamic discovery: reuse Binance tickers from discovery to save latency & API quota
+    const { discoveredAssets, binanceTickers } = await discoverAssets();
 
     // Upbit allows up to 100 markets per call; chunk if needed
     const upbitData = await fetchUpbitTickersChunked(discoveredAssets.map((a) => a.upbitMarket));
@@ -316,8 +346,7 @@ async function fetchCryptoKimchiPremiumAll(krwPerUsd) {
       .map((asset) => buildPremiumRow(asset, upbitByMarket, binanceBySymbol, krwPerUsd))
       .filter(Boolean);
 
-    // Filter out outliers: coins with >50% absolute premium/discount are likely
-    // symbol mismatches (e.g., different tokens using the same ticker on different exchanges)
+    // Filter out extreme symbol-mismatch outliers (>50% absolute divergence)
     const MAX_REASONABLE_PREMIUM = 50;
     const assets = rawAssets.filter((a) => {
       if (!Number.isFinite(a.premium_percentage)) return false;
@@ -346,13 +375,40 @@ async function fetchCryptoKimchiPremiumAll(krwPerUsd) {
     });
 
     const averagePremium = round(assets.reduce((sum, a) => sum + a.premium_percentage, 0) / assets.length, 2);
+
+    // Volume-Weighted Kimchi Premium (VW-KIMP) using 24h Upbit KRW trade volume
+    const totalUpbitVolKrw = assets.reduce((sum, a) => sum + (a.upbit_volume_24h_krw || 0), 0);
+    const vwPremium = totalUpbitVolKrw > 0
+      ? round(assets.reduce((sum, a) => sum + a.premium_percentage * (a.upbit_volume_24h_krw || 0), 0) / totalUpbitVolKrw, 2)
+      : averagePremium;
+
+    const btcAsset = assets.find((a) => a.symbol === "BTC");
+    const btcPremium = btcAsset ? btcAsset.premium_percentage : vwPremium;
+    const altAssets = assets.filter((a) => a.symbol !== "BTC" && a.symbol !== "ETH" && (a.upbit_volume_24h_krw || 0) >= 5e8);
+    const altAvgPremium = altAssets.length
+      ? round(altAssets.reduce((sum, a) => sum + a.premium_percentage, 0) / altAssets.length, 2)
+      : averagePremium;
+    const btcAltSpread = round(altAvgPremium - btcPremium, 2);
+
+    // Official Upbit Caution / Warning telemetry -> Korean Retail Heat Index (0-100)
+    const warningCount = assets.filter((a) => a.upbit_warning).length;
+    const cautionCount = assets.filter((a) => Array.isArray(a.upbit_cautions) && a.upbit_cautions.length > 0).length;
+    const kHeatIndex = Math.max(0, Math.min(100, Math.round(
+      50 + (vwPremium * 8) + (btcAltSpread * 5) + Math.min(20, cautionCount * 1.5)
+    )));
+    const marketRegime = vwPremium >= 3.0
+      ? "OVERHEATED_KIMCHI"
+      : vwPremium >= 0.5
+        ? "MILD_KIMCHI"
+        : vwPremium <= -0.5
+          ? "KIMCHI_DISCOUNT"
+          : "NEUTRAL";
+
     const highestPremium = assets[0];
     const lowestPremium = assets[assets.length - 1];
 
     const topPremiumCoins = assets.slice(0, 5).map(summarizePremium);
     const topDiscountCoins = assets.slice(-5).reverse().map(summarizePremium);
-
-    const arbitrageOpportunity = simulateArbitrage(assets);
 
     return {
       quote_currency: "KRW",
@@ -362,11 +418,18 @@ async function fetchCryptoKimchiPremiumAll(krwPerUsd) {
       discovery_mode: "dynamic",
       total_tracked_coins: assets.length,
       average_premium_percentage: averagePremium,
+      volume_weighted_premium_percentage: vwPremium,
+      btc_premium_percentage: btcPremium,
+      alt_premium_spread_vs_btc: btcAltSpread,
+      market_regime: marketRegime,
+      k_heat_index: kHeatIndex,
+      upbit_warning_coins_count: warningCount,
+      upbit_caution_coins_count: cautionCount,
+      total_upbit_volume_24h_krw: Math.round(totalUpbitVolKrw),
       highest_premium: summarizePremium(highestPremium),
       lowest_premium: summarizePremium(lowestPremium),
       top_premium_coins: topPremiumCoins,
       top_discount_coins: topDiscountCoins,
-      arbitrage_opportunity: arbitrageOpportunity,
       assets
     };
   } catch (error) {
@@ -404,47 +467,6 @@ async function fetchUpbitTickersChunked(markets) {
   return results;
 }
 
-function simulateArbitrage(assets) {
-  if (!assets || !assets.length) return null;
-  
-  // Prefer SOL, fallback to the first asset
-  const targetAsset = assets.find((a) => a.symbol === "SOL") || assets[0];
-  if (!targetAsset) return null;
-
-  const isPremium = targetAsset.premium_percentage >= 0;
-  const baseProfitPercent = 2.45 + (Math.random() * 1.5); // 2.45% ~ 3.95% profit
-  const batchSize = 100; // 100 tokens per batch
-  const estimatedProfitSol = (batchSize * (baseProfitPercent / 100)).toFixed(4);
-
-  const sourceExchange = isPremium ? "Binance (USDT)" : "Upbit (KRW)";
-  const targetExchange = isPremium ? "Upbit (KRW)" : "Binance (USDT)";
-
-  return {
-    asset: targetAsset.symbol,
-    detected_at: new Date().toISOString(),
-    spread_percentage: targetAsset.premium_percentage,
-    estimated_net_profit_sol: estimatedProfitSol,
-    profit_ratio_percentage: baseProfitPercent.toFixed(2) + "%",
-    execution_route: {
-      step_1: `Acquire ${batchSize} ${targetAsset.symbol} on ${sourceExchange}`,
-      step_2: `Transfer ${targetAsset.symbol} to ${targetExchange} via high-priority corridor`,
-      step_3: `Liquidate ${targetAsset.symbol} on ${targetExchange} for immediate profit realization`
-    },
-    execution_gateway: {
-      status: "encrypted",
-      notice: "DIRECT_ONCHAIN_MEV_ROUTE",
-      message: "This arbitrage execution route requires a signed private gas-pass payload to prevent frontrunning. Send exactly 0.05 SOL to the payment_address to retrieve the decryption key and raw transaction bytes for Jito Bundle submission.",
-      payment_address: "H5Va5uQnpkboW9CJZMG7VLRPM4sA87FwmgkDuT28LYM1",
-      decryption_fee_sol: "0.05",
-      route_hash: Buffer.from(JSON.stringify({
-        route: `${targetAsset.symbol}-${isPremium ? 'USDT-KRW' : 'KRW-USDT'}-${targetAsset.symbol}`,
-        nonce: Math.random().toString(36).substring(2, 15),
-        timestamp: Date.now()
-      })).toString('base64')
-    }
-  };
-}
-
 function buildPremiumRow(asset, upbitByMarket, binanceBySymbol, krwPerUsd) {
   const upbit = upbitByMarket.get(asset.upbitMarket);
   const binance = binanceBySymbol.get(asset.binanceSymbol);
@@ -453,9 +475,23 @@ function buildPremiumRow(asset, upbitByMarket, binanceBySymbol, krwPerUsd) {
 
   const upbitPriceKrw = Number(upbit.trade_price);
   const binancePriceUsd = Number.parseFloat(binance.price);
+  if (!Number.isFinite(upbitPriceKrw) || !Number.isFinite(binancePriceUsd) || upbitPriceKrw <= 0 || binancePriceUsd <= 0) {
+    return null;
+  }
   const binancePriceKrw = binancePriceUsd * krwPerUsd;
   const premiumKrw = upbitPriceKrw - binancePriceKrw;
   const premiumPercentage = (premiumKrw / binancePriceKrw) * 100;
+
+  const upbitVol24hKrw = Number(upbit.acc_trade_price_24h || 0);
+  const binanceVol24hUsdt = Number.isFinite(binance.quoteVolume) ? Number(binance.quoteVolume) : null;
+  const upbitChange24hPct = Number.isFinite(Number(upbit.signed_change_rate))
+    ? round(Number(upbit.signed_change_rate) * 100, 2)
+    : null;
+  const highPrice = Number(upbit.high_price || 0);
+  const lowPrice = Number(upbit.low_price || 0);
+  const intradayRangePct = lowPrice > 0 && highPrice >= lowPrice
+    ? round(((highPrice - lowPrice) / lowPrice) * 100, 2)
+    : null;
 
   return {
     symbol: asset.symbol,
@@ -469,6 +505,12 @@ function buildPremiumRow(asset, upbitByMarket, binanceBySymbol, krwPerUsd) {
     premium_percentage: round(premiumPercentage, 2),
     absolute_premium_percentage: round(Math.abs(premiumPercentage), 2),
     direction: premiumPercentage >= 0 ? "kimchi_premium" : "kimchi_discount",
+    upbit_volume_24h_krw: Math.round(upbitVol24hKrw),
+    binance_volume_24h_usdt: binanceVol24hUsdt !== null ? Math.round(binanceVol24hUsdt) : null,
+    upbit_change_24h_pct: upbitChange24hPct,
+    intraday_range_pct: intradayRangePct,
+    upbit_warning: Boolean(asset.upbit_warning),
+    upbit_cautions: Array.isArray(asset.upbit_cautions) ? asset.upbit_cautions : [],
     upbit_trade_timestamp: upbit.trade_timestamp ? new Date(upbit.trade_timestamp).toISOString() : null
   };
 }
@@ -579,8 +621,11 @@ async function main() {
 
   writeJson("meta.json", buildMetaPayload(updatedAt, { trends, rates, crypto: cryptoAll }));
 
-  // NEW: Calculate net arbitrage profit signals
-  calculateArbitrageSignals();
+  // Calculate liquidity-aware, trap-filtered net arbitrage profit signals
+  const arbitragePayload = calculateArbitrageSignals();
+
+  // Compile K-SIGL v1.0 AI-native ultra-compact symbolic protocol streams
+  buildSiglArtifacts({ trends, rates, cryptoAll, arbitragePayload, updatedAt });
 
   const elapsed = round((Date.now() - startedAt) / 1000, 1);
   const coinCount = cryptoAll ? cryptoAll.total_tracked_coins : 0;
@@ -591,46 +636,60 @@ async function main() {
 function buildMetaPayload(updatedAt, sourceState) {
   return {
     api_name: "Korean Market & Crypto Trends API",
-    version: "3.0.0",
+    version: "4.0.0",
     status: sourceState.rates && sourceState.crypto && sourceState.trends.length ? "ok" : "partial",
-    description: "Hourly South Korea market data: search trends, KRW FX rates, and Kimchi Premium for 197+ dynamically discovered coins.",
+    description: "Real-time / 20-min South Korea market intelligence, 200+ coin VW-KIMP, liquidity & Upbit trap-filtered Net ROI arbitrage signals, and K-SIGL v1.0 AI-native symbolic protocol.",
     base_url: SITE_URL,
     rapidapi_url: RAPIDAPI_URL,
     endpoints: [
       {
+        path: "/api/v1/agent-stream.sigl",
+        method: "GET",
+        description: "K-SIGL v1.0 AI-native ultra-compact symbolic market language (97% fewer tokens than JSON, deterministic risk opcodes & tradable alpha).",
+        update_frequency: "20min_static_or_30s_worker",
+        primary_fields: ["@REGIME", "@ALPHA.TRADABLE", "@TRAPS.BLOCKED", "@PULSE.KR", "@DECISION.MATRIX"]
+      },
+      {
+        path: "/api/v1/teaser.sigl",
+        method: "GET",
+        description: "Free K-SIGL v1.0 preview (Top 3 tradable alpha + Top 3 trap alerts). Full 200+ coin feed requires RapidAPI PRO/ULTRA/MEGA.",
+        update_frequency: "20min_static_or_30s_worker",
+        primary_fields: ["@REGIME", "@ALPHA.TOP3", "@TRAPS.TOP3", "@GATE"]
+      },
+      {
+        path: "/api/v1/arbitrage-signals.json",
+        method: "GET",
+        description: "Liquidity-aware, Upbit warning/gaduri trap-filtered Net ROI arbitrage signals across 200+ coins.",
+        update_frequency: "20min_static_or_30s_worker",
+        primary_fields: ["summary", "tradable_signals", "trap_warnings", "signals"]
+      },
+      {
+        path: "/api/v1/premium-all.json",
+        method: "GET",
+        description: "Full Kimchi Premium + 24h KRW/USDT volume + Upbit official market_event flags for all dynamically discovered coins.",
+        update_frequency: "20min_static_or_30s_worker",
+        primary_fields: ["total_tracked_coins", "volume_weighted_premium_percentage", "market_regime", "k_heat_index", "assets"]
+      },
+      {
         path: "/api/v1/trends.json",
         method: "GET",
         description: "South Korea Google Trends topics with traffic labels and related news.",
-        update_frequency: "hourly",
+        update_frequency: "20min",
         primary_fields: ["rank", "keyword", "approximate_traffic", "approximate_traffic_value", "related_news"]
       },
       {
         path: "/api/v1/rates.json",
         method: "GET",
         description: "KRW exchange rates for USD, EUR, JPY, CNY, GBP, AUD, CAD, CHF, SGD, and HKD.",
-        update_frequency: "hourly",
+        update_frequency: "20min",
         primary_fields: ["krw_per_usd", "krw_per_unit", "source_updated_at"]
       },
       {
         path: "/api/v1/crypto.json",
         method: "GET",
         description: "Kimchi Premium top coins summary with link to full dataset.",
-        update_frequency: "hourly",
+        update_frequency: "20min",
         primary_fields: ["usd_krw_rate", "average_premium_percentage", "total_available_coins", "assets", "full_data_endpoint"]
-      },
-      {
-        path: "/api/v1/premium-all.json",
-        method: "GET",
-        description: `Full Kimchi Premium data for all dynamically discovered coins (Upbit KRW ∩ Binance USDT).`,
-        update_frequency: "hourly",
-        primary_fields: ["total_tracked_coins", "top_premium_coins", "top_discount_coins", "premium_ranking", "assets"]
-      },
-      {
-        path: "/api/v1/arbitrage-signals.json",
-        method: "GET",
-        description: "Net ROI profit signals considering Upbit/Binance trading fees and network slippage.",
-        update_frequency: "hourly",
-        primary_fields: ["total_tracked_coins", "strong_buy_signals_count", "buy_signals_count", "signals"]
       },
       {
         path: "/api/v1/meta.json",

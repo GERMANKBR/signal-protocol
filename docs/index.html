@@ -90,13 +90,13 @@
           "distribution": [
             {
               "@type": "DataDownload",
-              "encodingFormat": "application/json",
-              "contentUrl": "https://germankbr.github.io/signal-protocol/api/v1/arbitrage-signals.json"
+              "encodingFormat": "text/plain",
+              "contentUrl": "https://germankbr.github.io/signal-protocol/api/v1/teaser.sigl"
             },
             {
               "@type": "DataDownload",
               "encodingFormat": "application/json",
-              "contentUrl": "https://germankbr.github.io/signal-protocol/api/v1/premium-all.json"
+              "contentUrl": "https://germankbr.github.io/signal-protocol/api/v1/teaser.json"
             },
             {
               "@type": "DataDownload",
@@ -736,7 +736,8 @@
           <p>Ship Korea-aware dashboards, trading tools, SEO monitors, and market research products without maintaining scrapers or exchange integrations.</p>
           <div class="cta-row">
             <a class="primary-button" href="https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing" target="_blank" rel="noreferrer">Get Paid API Key</a>
-            <a class="link-button" href="api/v1/arbitrage-signals.json">Arbitrage Signals JSON</a>
+            <a class="link-button" href="api/v1/teaser.sigl">Live K-SIGL Teaser</a>
+            <a class="link-button" href="sigl-spec.txt">K-SIGL Spec</a>
             <a class="link-button" href="api/v1/meta.json">View Metadata</a>
           </div>
           <div class="metrics">
@@ -748,7 +749,7 @@
 
         <aside class="console" aria-label="Sample request">
           <div class="console-head">
-            <span id="consoleEndpoint">GET /api/v1/crypto.json</span>
+            <span id="consoleEndpoint">GET /api/v1/teaser.sigl (K-SIGL v1.0)</span>
             <span id="consoleStatus">Loading</span>
           </div>
           <pre id="samplePayload">Loading latest Kimchi Premium snapshot...</pre>
@@ -777,9 +778,9 @@
             <p>Fee-adjusted Upbit KRW vs Binance USDT Net ROI arbitrage signals (STRONG_BUY / BUY) and full 200+ coin spreads.</p>
             <div class="endpoint">GET /api/v1/arbitrage-signals.json</div>
             <div class="card-actions">
-              <a class="small-button" href="api/v1/arbitrage-signals.json">Signals JSON</a>
-              <a class="small-button" href="api/v1/premium-all.json">200+ Coins</a>
-              <button class="small-button" type="button" data-copy-text="/api/v1/arbitrage-signals.json">Copy Path</button>
+              <a class="small-button" href="api/v1/teaser.sigl">Free K-SIGL Teaser</a>
+              <a class="small-button" href="https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing" target="_blank" rel="noreferrer">Unlock 200+ Coins</a>
+              <button class="small-button" type="button" data-copy-text="/api/v1/agent-stream.sigl">Copy SIGL Path</button>
             </div>
           </article>
           <article class="card">
@@ -823,7 +824,7 @@
                 <h3>Kimchi Premium</h3>
                 <p id="cryptoNote" class="panel-note">Loading spreads</p>
               </div>
-              <a class="small-button" href="api/v1/crypto.json">JSON</a>
+              <a class="small-button" href="api/v1/teaser.sigl">SIGL</a>
             </div>
             <div class="table-wrap">
               <table class="crypto-table">
@@ -866,9 +867,9 @@
         </div>
         <div class="explorer">
           <div class="segmented" role="tablist" aria-label="Endpoint selector">
-            <button class="segment-button active" type="button" data-endpoint="arbitrage">Arbitrage</button>
+            <button class="segment-button active" type="button" data-endpoint="sigl">K-SIGL v1.0</button>
+            <button class="segment-button" type="button" data-endpoint="arbitrage">Arbitrage</button>
             <button class="segment-button" type="button" data-endpoint="premiumAll">200+ Coins</button>
-            <button class="segment-button" type="button" data-endpoint="crypto">Crypto Top</button>
             <button class="segment-button" type="button" data-endpoint="trends">Trends</button>
             <button class="segment-button" type="button" data-endpoint="rates">Rates</button>
             <button class="segment-button" type="button" data-endpoint="meta">Meta</button>
@@ -881,7 +882,8 @@
           <pre id="curlSample" class="code-box"></pre>
           <div class="cta-row">
             <button class="primary-button" type="button" data-copy-target="curlSample">Copy cURL</button>
-            <a id="explorerJsonLink" class="link-button" href="api/v1/crypto.json">Open JSON</a>
+            <a id="explorerJsonLink" class="link-button" href="https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing" target="_blank" rel="noreferrer">Get API Key</a>
+            <a class="link-button" href="api/v1/teaser.sigl">K-SIGL Teaser</a>
             <a class="link-button" href="api/catalog.json">API Catalog</a>
             <a class="link-button" href="llms.txt">LLM Context</a>
           </div>
@@ -905,23 +907,24 @@
   <script>
     const RAPIDAPI_HOST = "korean-trends-api1.p.rapidapi.com";
     const ENDPOINTS = {
+      sigl: {
+        label: "K-SIGL v1.0",
+        path: "/api/v1/agent-stream.sigl",
+        local: "api/v1/teaser.sigl",
+        isText: true,
+        description: "K-SIGL v1.0 AI-native ultra-compact symbolic market stream (~97% fewer tokens than JSON)."
+      },
       arbitrage: {
         label: "Arbitrage",
         path: "/api/v1/arbitrage-signals.json",
-        local: "api/v1/arbitrage-signals.json",
-        description: "Fee-adjusted Upbit-Binance Net ROI arbitrage signals (STRONG_BUY / BUY)."
+        local: "api/v1/teaser.json",
+        description: "Liquidity-tiered, Upbit warning & gaduri trap-filtered Net ROI arbitrage signals."
       },
       premiumAll: {
         label: "200+ Coins",
         path: "/api/v1/premium-all.json",
-        local: "api/v1/premium-all.json",
+        local: "api/v1/teaser.json",
         description: "Complete Kimchi Premium across 200+ dynamically discovered Upbit/Binance coins."
-      },
-      crypto: {
-        label: "Crypto",
-        path: "/api/v1/crypto.json",
-        local: "api/v1/crypto.json",
-        description: "Kimchi Premium spreads between Upbit and Binance."
       },
       trends: {
         label: "Trends",
@@ -944,7 +947,7 @@
     };
 
     const state = {
-      selectedEndpoint: "arbitrage",
+      selectedEndpoint: "sigl",
       payloads: {}
     };
 
@@ -964,15 +967,17 @@
       setText("refreshData", "Refreshing...");
 
       try {
-        const entries = await Promise.all(Object.entries(ENDPOINTS).map(async ([key, endpoint]) => {
-          const response = await fetch(endpoint.local, { cache: "no-store" });
-          if (!response.ok) throw new Error(`${endpoint.path} returned HTTP ${response.status}`);
-          return [key, await response.json()];
-        }));
+        const [siglText, teaser, trends, rates, meta] = await Promise.all([
+          fetch("api/v1/teaser.sigl", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("teaser.sigl HTTP " + r.status); return r.text(); }),
+          fetch("api/v1/teaser.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("teaser.json HTTP " + r.status); return r.json(); }),
+          fetch("api/v1/trends.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("trends.json HTTP " + r.status); return r.json(); }),
+          fetch("api/v1/rates.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("rates.json HTTP " + r.status); return r.json(); }),
+          fetch("api/v1/meta.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("meta.json HTTP " + r.status); return r.json(); })
+        ]);
 
-        state.payloads = Object.fromEntries(entries);
+        state.payloads = { sigl: { status: "ok", update_frequency: "20min / 30s Edge", text: siglText }, arbitrage: teaser, premiumAll: teaser, trends, rates, meta };
         renderDashboard();
-        setStatus("Live feeds online", "ok");
+        setStatus("K-SIGL v1.0 live", "ok");
       } catch (error) {
         setStatus("Feed load failed", "error");
         renderError(error);
@@ -982,38 +987,55 @@
     }
 
     function renderDashboard() {
-      const { crypto, trends, rates, meta } = state.payloads;
-      const endpoints = Array.isArray(meta.endpoints) ? meta.endpoints.length : 4;
-      const updatedAt = latestUpdatedAt([crypto, trends, rates, meta]);
+      const { sigl, arbitrage: teaser, trends, rates, meta } = state.payloads;
+      const endpoints = Array.isArray(meta.endpoints) ? meta.endpoints.length : 8;
+      const updatedAt = latestUpdatedAt([teaser, trends, rates, meta]);
 
       setText("endpointCount", String(endpoints));
       setText("lastUpdated", formatAge(updatedAt));
-      setText("avgPremium", formatPercent(crypto.data && crypto.data.average_premium_percentage));
-      setText("consoleStatus", crypto.status || "ok");
-      setText("consoleEndpoint", "GET /api/v1/crypto.json");
+      setText("avgPremium", formatPercent(teaser.market_state && teaser.market_state.volume_weighted_premium_pct));
+      setText("consoleStatus", "K-SIGL v1.0 (~500 tokens)");
+      setText("consoleEndpoint", "GET /api/v1/teaser.sigl");
+      setText("samplePayload", sigl.text || "K-SIGL teaser unavailable.");
 
-      renderSamplePayload(crypto);
       renderTrends(trends);
-      renderCrypto(crypto);
+      renderTeaserTable(teaser);
       renderRates(rates);
       renderExplorer();
     }
 
-    function renderSamplePayload(crypto) {
-      const firstAsset = crypto.data && crypto.data.assets ? crypto.data.assets[0] : null;
-      if (!firstAsset) {
-        setText("samplePayload", "Crypto snapshot is temporarily unavailable.");
+    function renderTeaserTable(teaser) {
+      const body = document.getElementById("cryptoRows");
+      const top3 = Array.isArray(teaser.top_3_tradable_preview) ? teaser.top_3_tradable_preview : [];
+      const traps = Array.isArray(teaser.top_3_trap_warnings_preview) ? teaser.top_3_trap_warnings_preview.slice(0, 2) : [];
+      const hidden = teaser.locked ? teaser.locked.hidden_tradable_coins : 0;
+      const updatedAt = teaser.updated_at ? formatAge(new Date(teaser.updated_at)) : "unknown";
+      setText("cryptoNote", `Top 3 tradable + traps preview / updated ${updatedAt}`);
+
+      if (!top3.length && !traps.length) {
+        body.innerHTML = "<tr><td>No preview data</td><td>--</td><td>--</td><td>--</td></tr>";
         return;
       }
 
-      const sample = {
-        symbol: firstAsset.symbol,
-        upbit_price_krw: firstAsset.upbit_price_krw,
-        binance_price_usdt: firstAsset.binance_price_usdt,
-        premium_percentage: firstAsset.premium_percentage,
-        direction: firstAsset.direction
-      };
-      setText("samplePayload", JSON.stringify(sample, null, 2));
+      const rowsHtml = [
+        ...top3.map((s) => `
+          <tr>
+            <td><strong>${escapeHtml(s.symbol)}</strong> (${escapeHtml(s.liquidity_tier)})</td>
+            <td>${formatKrw.format(s.prices.upbit_krw)}</td>
+            <td>${formatRate.format(s.prices.binance_usdt)}</td>
+            <td class="positive">+${Number(s.net_roi_pct).toFixed(2)}% OK</td>
+          </tr>
+        `),
+        ...traps.map((t) => `
+          <tr>
+            <td><strong>${escapeHtml(t.symbol)}</strong></td>
+            <td colspan="2">${escapeHtml(t.risk_flag)} (Blocked Trap)</td>
+            <td class="negative">AVOID</td>
+          </tr>
+        `),
+        `<tr><td colspan="4"><a href="https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing" target="_blank" rel="noreferrer"><strong>+${hidden} more tradable coins locked — Unlock on RapidAPI (PRO $9.99/mo) &rarr;</strong></a></td></tr>`
+      ];
+      body.innerHTML = rowsHtml.join("");
     }
 
     function renderTrends(trends) {
@@ -1094,7 +1116,7 @@
       setText("explorerPath", endpoint.path);
       setText("explorerCadence", payload && payload.update_frequency ? payload.update_frequency : "Hourly");
       setText("explorerStatus", payload && payload.status ? payload.status : "Ready");
-      document.getElementById("explorerJsonLink").href = endpoint.local;
+      document.getElementById("explorerJsonLink").href = "https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing";
       setText("curlSample", buildCurl(endpoint));
     }
 

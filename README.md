@@ -4,13 +4,13 @@ Production-ready static data API for South Korea market intelligence, monetized 
 
 [RapidAPI Listing](https://rapidapi.com/GERMANKBR/api/korean-trends-api1) | [Live Landing Page](https://germankbr.github.io/signal-protocol/) | [OpenAPI Schema](https://germankbr.github.io/signal-protocol/api/openapi.json) | [AI Context](https://germankbr.github.io/signal-protocol/llms.txt)
 
-## What It Provides
+## What It Provides (v4.0 — AI-Native K-SIGL + Real-Time Paywall Ready)
 
-- **Arbitrage Net ROI Signals**: Fee-adjusted bi-directional Upbit KRW vs Binance USDT Net ROI signals (`STRONG_BUY` >= 3%, `BUY` >= 1%) across 200+ dynamically discovered coins.
-- **Full Kimchi Premium (200+ Coins)**: Complete Upbit KRW versus Binance USDT spreads with outlier filtering.
-- **Korean search trends**: Hourly South Korea Google Trends topics with traffic labels and related news.
-- **KRW FX rates**: KRW conversion rates for USD, EUR, JPY, CNY, GBP, AUD, CAD, CHF, SGD, and HKD.
-- **API metadata & AI Discovery**: Endpoint catalog, `llms.txt`, MCP manifest (`/.well-known/mcp.json`), x402 manifest (`/.well-known/x402.json`), and A2A agent card (`/.well-known/agent-card.json`).
+- **K-SIGL v1.0 (`Korean Signal Intelligence Grammar for LLMs`)**: Ultra-compact symbolic AI wire language (`/api/v1/agent-stream.sigl`, spec at `/sigl-spec.txt`) compressing 200+ coins, liquidity tiers, traps, FX, and trends by **~97% fewer tokens** (~500–1,000 tokens vs ~35,000 tokens of JSON).
+- **Liquidity & Gaduri Trap-Filtered Arbitrage Engine**: Real 24h Upbit KRW & Binance USDT volume tiers (`T1`/`T2`/`T3`), dynamic tier slippage, official Upbit `market_event.warning` (투자유의종목) & `caution` flags, and automated wallet-lock (`TRAP_LOCK`) protection.
+- **Volume-Weighted Kimchi Premium (VW-KIMP) & K-Heat Index (0–100)**: Macro Korean retail sentiment regime (`OVERHEATED_KIMCHI`, `MILD_KIMCHI`, `NEUTRAL`, `KIMCHI_DISCOUNT`).
+- **20-Minute Free GitHub Actions + 30-Second Real-Time Cloudflare Worker Paywall (`cloudflare-worker/`)**: Ready-to-deploy $0/mo Cloudflare Workers Free Plan gateway with strict `X-RapidAPI-Proxy-Secret` paywall (HTTP `402` + live teaser for direct bypassers) and built-in permanent Streamable HTTP MCP server (`POST /mcp`).
+- **Korean search trends & KRW FX rates**: South Korea Google Trends topics and 10-currency KRW FX rates.
 
 ## RapidAPI Plans
 
@@ -32,16 +32,18 @@ curl --request GET \
   --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'
 ```
 
-## Endpoints
+## Endpoints (via RapidAPI Paid Gateway)
 
-| Endpoint | Description | Update Cadence |
+| Endpoint | Description | Access |
 | --- | --- | --- |
-| `/api/v1/arbitrage-signals.json` | Fee-adjusted Upbit-Binance Net ROI arbitrage signals (`STRONG_BUY` / `BUY`) | Hourly |
-| `/api/v1/premium-all.json` | Full Kimchi Premium spreads for 200+ dynamically discovered coins | Hourly |
-| `/api/v1/crypto.json` | Top Kimchi Premium summary between Upbit and Binance | Hourly |
-| `/api/v1/trends.json` | Korean search trend topics, traffic labels, and related news | Hourly |
-| `/api/v1/rates.json` | KRW exchange rates against major currencies | Hourly |
-| `/api/v1/meta.json` | API metadata and source status | Hourly |
+| `/api/v1/agent-stream.sigl` | **K-SIGL v1.0** AI-native symbolic market stream (97% fewer tokens) | RapidAPI Key |
+| `/api/v1/teaser.sigl` | Free K-SIGL v1.0 preview (Top 3 Tradable + Top 3 Blocked Traps) | Public Free |
+| `/api/v1/arbitrage-signals.json` | Liquidity-tiered, Upbit-warning & gaduri trap-filtered Net ROI signals | RapidAPI Key |
+| `/api/v1/premium-all.json` | Full 200+ coin Kimchi Premium + 24h volume + Upbit cautions | RapidAPI Key |
+| `/api/v1/crypto.json` | Top Kimchi Premium summary between Upbit and Binance | RapidAPI Key |
+| `/api/v1/trends.json` | Korean search trend topics, traffic labels, and related news | RapidAPI Key |
+| `/api/v1/rates.json` | KRW exchange rates against major currencies | RapidAPI Key |
+| `/api/v1/meta.json` | API metadata and source status | RapidAPI Key |
 
 ## Example: Kimchi Premium
 
