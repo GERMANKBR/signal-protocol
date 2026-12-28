@@ -50,7 +50,7 @@
           "offers": [
             {
               "@type": "Offer",
-              "name": "BASIC Plan",
+              "name": "BASIC Plan (100 req/mo Hard Limit — Testing Only)",
               "price": "0.00",
               "priceCurrency": "USD",
               "availability": "https://schema.org/InStock",
@@ -66,8 +66,16 @@
             },
             {
               "@type": "Offer",
-              "name": "ULTRA Plan (High-Volume Commercial)",
+              "name": "ULTRA Plan (High-Volume Commercial — 500k req/mo)",
               "price": "29.90",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing"
+            },
+            {
+              "@type": "Offer",
+              "name": "MEGA Plan (Enterprise & AI Agent Fleets — 2M req/mo)",
+              "price": "99.00",
               "priceCurrency": "USD",
               "availability": "https://schema.org/InStock",
               "url": "https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing"
@@ -727,12 +735,12 @@
           <h1>Korean trends, FX, and Kimchi Premium in one API.</h1>
           <p>Ship Korea-aware dashboards, trading tools, SEO monitors, and market research products without maintaining scrapers or exchange integrations.</p>
           <div class="cta-row">
-            <a class="primary-button" href="https://rapidapi.com/GERMANKBR/api/korean-trends-api1" target="_blank" rel="noreferrer">Get API Key</a>
-            <a class="link-button" href="api/v1/crypto.json">View Crypto JSON</a>
+            <a class="primary-button" href="https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing" target="_blank" rel="noreferrer">Get Paid API Key</a>
+            <a class="link-button" href="api/v1/arbitrage-signals.json">Arbitrage Signals JSON</a>
             <a class="link-button" href="api/v1/meta.json">View Metadata</a>
           </div>
           <div class="metrics">
-            <div class="metric"><strong id="endpointCount">4</strong><span>Production endpoints</span></div>
+            <div class="metric"><strong id="endpointCount">6</strong><span>Production endpoints</span></div>
             <div class="metric"><strong id="lastUpdated">Loading</strong><span>Latest snapshot</span></div>
             <div class="metric"><strong id="avgPremium">Loading</strong><span>Average premium</span></div>
           </div>
@@ -764,13 +772,14 @@
             </div>
           </article>
           <article class="card">
-            <span class="pill">Crypto</span>
-            <h3>Kimchi Premium</h3>
-            <p>Upbit KRW versus Binance USDT spread tracking for BTC, ETH, SOL, XRP, and DOGE.</p>
-            <div class="endpoint">GET /api/v1/crypto.json</div>
+            <span class="pill">Arbitrage &amp; Crypto</span>
+            <h3>200+ Coin Arbitrage &amp; Kimchi Premium</h3>
+            <p>Fee-adjusted Upbit KRW vs Binance USDT Net ROI arbitrage signals (STRONG_BUY / BUY) and full 200+ coin spreads.</p>
+            <div class="endpoint">GET /api/v1/arbitrage-signals.json</div>
             <div class="card-actions">
-              <a class="small-button" href="api/v1/crypto.json">Open JSON</a>
-              <button class="small-button" type="button" data-copy-text="/api/v1/crypto.json">Copy Path</button>
+              <a class="small-button" href="api/v1/arbitrage-signals.json">Signals JSON</a>
+              <a class="small-button" href="api/v1/premium-all.json">200+ Coins</a>
+              <button class="small-button" type="button" data-copy-text="/api/v1/arbitrage-signals.json">Copy Path</button>
             </div>
           </article>
           <article class="card">
@@ -857,7 +866,9 @@
         </div>
         <div class="explorer">
           <div class="segmented" role="tablist" aria-label="Endpoint selector">
-            <button class="segment-button active" type="button" data-endpoint="crypto">Crypto</button>
+            <button class="segment-button active" type="button" data-endpoint="arbitrage">Arbitrage</button>
+            <button class="segment-button" type="button" data-endpoint="premiumAll">200+ Coins</button>
+            <button class="segment-button" type="button" data-endpoint="crypto">Crypto Top</button>
             <button class="segment-button" type="button" data-endpoint="trends">Trends</button>
             <button class="segment-button" type="button" data-endpoint="rates">Rates</button>
             <button class="segment-button" type="button" data-endpoint="meta">Meta</button>
@@ -880,10 +891,10 @@
 
       <section class="band">
         <div>
-          <h2>Built for paid API distribution</h2>
-          <p>GitHub Actions handles data collection, GitHub Pages serves a fast static origin, and RapidAPI handles keys, subscriptions, quotas, and billing.</p>
+          <h2>Commercial Plans for Bots &amp; AI Agents</h2>
+          <p>BASIC ($0, 100 req/mo test-only) &bull; PRO ($9.99/mo, 15,000 req/mo) &bull; ULTRA ($29.90/mo, 500,000 req/mo) &bull; MEGA ($99.00/mo, 2,000,000 req/mo). Instant API keys via RapidAPI.</p>
         </div>
-        <a class="primary-button" href="https://rapidapi.com/GERMANKBR/api/korean-trends-api1" target="_blank" rel="noreferrer">View Pricing</a>
+        <a class="primary-button" href="https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing" target="_blank" rel="noreferrer">Subscribe on RapidAPI</a>
       </section>
     </main>
 
@@ -894,6 +905,18 @@
   <script>
     const RAPIDAPI_HOST = "korean-trends-api1.p.rapidapi.com";
     const ENDPOINTS = {
+      arbitrage: {
+        label: "Arbitrage",
+        path: "/api/v1/arbitrage-signals.json",
+        local: "api/v1/arbitrage-signals.json",
+        description: "Fee-adjusted Upbit-Binance Net ROI arbitrage signals (STRONG_BUY / BUY)."
+      },
+      premiumAll: {
+        label: "200+ Coins",
+        path: "/api/v1/premium-all.json",
+        local: "api/v1/premium-all.json",
+        description: "Complete Kimchi Premium across 200+ dynamically discovered Upbit/Binance coins."
+      },
       crypto: {
         label: "Crypto",
         path: "/api/v1/crypto.json",
@@ -921,7 +944,7 @@
     };
 
     const state = {
-      selectedEndpoint: "crypto",
+      selectedEndpoint: "arbitrage",
       payloads: {}
     };
 

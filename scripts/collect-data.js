@@ -646,9 +646,11 @@ function buildMetaPayload(updatedAt, sourceState) {
     ],
     pricing: {
       marketplace: "RapidAPI",
-      free_tier: "1,500 requests/month",
-      pro_tier: "$9.99/month",
-      ultra_tier: "$29.99/month"
+      pricing_url: "https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing",
+      free_tier: "100 requests/month (Hard Limit — testing only)",
+      pro_tier: "$9.99/month (15,000 requests/month)",
+      ultra_tier: "$29.90/month (500,000 requests/month)",
+      mega_tier: "$99.00/month (2,000,000 requests/month)"
     },
     source_status: {
       trends: sourceState.trends.length ? "ok" : "partial",

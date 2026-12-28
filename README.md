@@ -6,16 +6,28 @@ Production-ready static data API for South Korea market intelligence, monetized 
 
 ## What It Provides
 
-- Korean search trends: hourly South Korea Google Trends topics with traffic labels and related news.
-- Kimchi Premium: Upbit KRW versus Binance USDT spreads for BTC, ETH, SOL, XRP, and DOGE.
-- KRW FX rates: KRW conversion rates for USD, EUR, JPY, CNY, GBP, AUD, CAD, CHF, SGD, and HKD.
-- API metadata: endpoint catalog, source health, update cadence, and RapidAPI pricing entry point.
+- **Arbitrage Net ROI Signals**: Fee-adjusted bi-directional Upbit KRW vs Binance USDT Net ROI signals (`STRONG_BUY` >= 3%, `BUY` >= 1%) across 200+ dynamically discovered coins.
+- **Full Kimchi Premium (200+ Coins)**: Complete Upbit KRW versus Binance USDT spreads with outlier filtering.
+- **Korean search trends**: Hourly South Korea Google Trends topics with traffic labels and related news.
+- **KRW FX rates**: KRW conversion rates for USD, EUR, JPY, CNY, GBP, AUD, CAD, CHF, SGD, and HKD.
+- **API metadata & AI Discovery**: Endpoint catalog, `llms.txt`, MCP manifest (`/.well-known/mcp.json`), x402 manifest (`/.well-known/x402.json`), and A2A agent card (`/.well-known/agent-card.json`).
+
+## RapidAPI Plans
+
+| Plan | Price | Monthly Quota | Recommended For |
+| --- | --- | --- | --- |
+| **BASIC** | `$0.00 / mo` | 100 requests (Hard Limit) | Quick testing & evaluation |
+| **PRO** | `$9.99 / mo` | 15,000 requests (Hard Limit) | Hourly bots & AI agents (Pickle, Meta Muse, Claude, ChatGPT) |
+| **ULTRA** | `$29.90 / mo` | 500,000 requests (Hard Limit) | Production dashboards & commercial apps |
+| **MEGA** | `$99.00 / mo` | 2,000,000 requests (Hard Limit) | Enterprise & multi-agent fleets |
+
+Subscribe at [RapidAPI Pricing](https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing).
 
 ## RapidAPI Usage
 
 ```bash
 curl --request GET \
-  --url https://korean-trends-api1.p.rapidapi.com/api/v1/crypto.json \
+  --url https://korean-trends-api1.p.rapidapi.com/api/v1/arbitrage-signals.json \
   --header 'x-rapidapi-host: korean-trends-api1.p.rapidapi.com' \
   --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'
 ```
@@ -24,8 +36,10 @@ curl --request GET \
 
 | Endpoint | Description | Update Cadence |
 | --- | --- | --- |
+| `/api/v1/arbitrage-signals.json` | Fee-adjusted Upbit-Binance Net ROI arbitrage signals (`STRONG_BUY` / `BUY`) | Hourly |
+| `/api/v1/premium-all.json` | Full Kimchi Premium spreads for 200+ dynamically discovered coins | Hourly |
+| `/api/v1/crypto.json` | Top Kimchi Premium summary between Upbit and Binance | Hourly |
 | `/api/v1/trends.json` | Korean search trend topics, traffic labels, and related news | Hourly |
-| `/api/v1/crypto.json` | Kimchi Premium spreads between Upbit and Binance | Hourly |
 | `/api/v1/rates.json` | KRW exchange rates against major currencies | Hourly |
 | `/api/v1/meta.json` | API metadata and source status | Hourly |
 

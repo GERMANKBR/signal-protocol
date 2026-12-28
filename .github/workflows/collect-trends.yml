@@ -36,14 +36,14 @@ jobs:
 
       - name: Validate generated files
         run: |
-          node -e "const fs = require('fs'); for (const f of ['docs/api/v1/trends.json','docs/api/v1/rates.json','docs/api/v1/crypto.json','docs/api/v1/premium-all.json','docs/api/v1/arbitrage-signals.json','docs/api/v1/meta.json','docs/api/openapi.json','docs/api/catalog.json','docs/feed.json','docs/.well-known/ai-plugin.json','docs/.well-known/ai-manifest.json','docs/.well-known/agent-discovery.json','docs/.well-known/mcp.json']) { JSON.parse(fs.readFileSync(f, 'utf8')); console.log('valid', f); } for (const f of ['docs/llms.txt','docs/llms-full.txt','docs/feed.xml','docs/atom.xml','docs/sitemap.xml','docs/robots.txt','docs/indexnow-key.txt','docs/icon.svg']) { if (!fs.existsSync(f) || !fs.readFileSync(f, 'utf8').trim()) throw new Error('missing ' + f); console.log('present', f); }"
+          node -e "const fs = require('fs'); for (const f of ['docs/api/v1/trends.json','docs/api/v1/rates.json','docs/api/v1/crypto.json','docs/api/v1/premium-all.json','docs/api/v1/arbitrage-signals.json','docs/api/v1/meta.json','docs/api/openapi.json','docs/api/catalog.json','docs/feed.json','docs/server.json','docs/.well-known/ai-plugin.json','docs/.well-known/ai-manifest.json','docs/.well-known/agent-discovery.json','docs/.well-known/mcp.json','docs/.well-known/x402.json','docs/.well-known/agent-card.json']) { JSON.parse(fs.readFileSync(f, 'utf8')); console.log('valid', f); } for (const f of ['docs/llms.txt','docs/llms-full.txt','docs/feed.xml','docs/atom.xml','docs/sitemap.xml','docs/robots.txt','docs/indexnow-key.txt','docs/icon.svg']) { if (!fs.existsSync(f) || !fs.readFileSync(f, 'utf8').trim()) throw new Error('missing ' + f); console.log('present', f); }"
 
       - name: Commit and push updated data
         id: commit
         run: |
           git config user.name "Korean Market Data Bot"
           git config user.email "market-data-bot@noreply.github.com"
-          git add docs/api/v1/ docs/api/catalog.json docs/llms.txt docs/llms-full.txt docs/feed.json docs/feed.xml docs/atom.xml docs/.well-known/ docs/indexnow-key.txt docs/icon.svg docs/robots.txt docs/sitemap.xml
+          git add docs/api/v1/ docs/api/catalog.json docs/server.json docs/llms.txt docs/llms-full.txt docs/feed.json docs/feed.xml docs/atom.xml docs/.well-known/ docs/indexnow-key.txt docs/icon.svg docs/robots.txt docs/sitemap.xml
 
           if git diff --quiet --cached; then
             echo "No data changes detected."
