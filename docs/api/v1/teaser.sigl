@@ -1,19 +1,19 @@
-@SIGL/1.0 mode=FREE_TEASER ts=2026-12-28T17:10:53.649Z ttl_s=1200 origin=KR_SIGNAL_PROTOCOL
+@SIGL/1.0 mode=FREE_TEASER ts=2026-12-29T01:06:18.928Z ttl_s=1200 origin=KR_SIGNAL_PROTOCOL
 !GRAMMAR sym|dir(K=kimchi,D=disc)|gross%|netRoi%|liq(T1>=5B,T2>=0.5B,T3<0.5B)|upbit24h_B_KRW|bin24h_M_USD|conf(0-100)|risk|cautions|act
-@REGIME fx.usdkrw=1333.8 vwKimp=+1.36% btcKimp=+1.20% altGap=+0.57% regime=MILD_KIMCHI kHeat=84/100 n=205 tradable=76 traps=5
+@REGIME fx.usdkrw=1338.6 vwKimp=+0.81% btcKimp=+0.51% altGap=+0.60% regime=MILD_KIMCHI kHeat=74/100 n=206 tradable=80 traps=5
 
-@ALPHA.TOP3_PREVIEW (locked=73 more tradable coins)
-BARD|K|+2.12|+1.71|T2|3.5|1.6|73|OK|-|EXEC_ARB
-ARB|K|+1.85|+1.44|T2|2.4|4.8|78|OK|-|WATCH
-TAO|K|+1.72|+1.32|T2|1.2|11.2|78|OK|-|WATCH
+@ALPHA.TOP3_PREVIEW (locked=77 more tradable coins)
+HYPER|K|+3.34|+2.92|T2|20.4|3.3|67|OK|VOLSURGE|EXEC_ARB
+HOLO|K|+1.52|+1.11|T2|25.9|4.0|72|OK|VOLSURGE|WATCH
+PUNDIX|K|+1.01|+0.61|T2|5.8|0.6|66|OK|-|WATCH
 
 @TRAPS.TOP3_BLOCKED (avoid transfer — gaduri/Upbit warnings)
-0G|K|+22.68|+21.53|T3|2.6|0.3|15|WARN_UPBIT|VOLSURGE,GPD|AVOID_TRAP
-AI|K|+20.27|+19.18|T3|1.8|0.1|25|TRAP_LOCK|-|AVOID_TRAP
-ARDR|D|-16.30|+18.36|T3|0.1|0.1|25|TRAP_LOCK|-|AVOID_TRAP
+0G|K|+21.74|+20.59|T3|2.2|0.3|20|WARN_UPBIT|GPD|AVOID_TRAP
+AI|K|+21.68|+20.58|T3|1.6|0.1|25|TRAP_LOCK|-|AVOID_TRAP
+ARDR|D|-15.53|+17.28|T3|0.1|0.1|25|TRAP_LOCK|-|AVOID_TRAP
 
-@PULSE.FX USD=1333.8 EUR=1426.94 JPY=8.24 CNY=199.5 GBP=1705.62
-@PULSE.TRENDS_KR 1:전라남도(100+) | 2:롯데그룹(100+) | 3:삼성(2000+)
+@PULSE.FX USD=1338.6 EUR=1429.46 JPY=8.23 CNY=200.04 GBP=1709.94
+@PULSE.TRENDS_KR 1:천궁(1000+) | 2:반품(1000+) | 3:위기브(100+)
 
 @DECISION.MATRIX
 R1: risk!=OK => ABORT_TRANSFER (Upbit WARN_UPBIT or TRAP_LOCK indicates suspended wallet/gaduri)
@@ -27,4 +27,4 @@ gate=LOCKED_TEASER unlock_full_200_coins=https://rapidapi.com/GERMANKBR/api/kore
 rapidapi.plans=BASIC:$0/100req(test) PRO:$9.99/15k ULTRA:$29.90/500k MEGA:$99.00/2M checkout=https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing
 rapidapi.endpoints=https://korean-trends-api1.p.rapidapi.com/api/v1/agent-stream.sigl | https://korean-trends-api1.p.rapidapi.com/api/v1/arbitrage-signals.json
 x402.solana_usdc=https://traveller-contacted-premises-karma.trycloudflare.com/api/v1/kr/kimchi-premium ($0.003/call) mcp=https://traveller-contacted-premises-karma.trycloudflare.com/mcp
-@INTEGRITY sha256=3bac2f7c611ac4f0 approx_tokens=504
+@INTEGRITY sha256=05cb13a38841982e approx_tokens=507
