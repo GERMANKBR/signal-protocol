@@ -1,6 +1,12 @@
 name = "k-sigl-realtime-gateway"
 main = "worker.js"
-compatibility_date = "2026-01-01"
+compatibility_date = "2026-12-30"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
 
 [vars]
 # Set RAPIDAPI_PROXY_SECRET via: npx wrangler secret put RAPIDAPI_PROXY_SECRET

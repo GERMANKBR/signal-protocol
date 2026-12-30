@@ -967,9 +967,10 @@
       setText("refreshData", "Refreshing...");
 
       try {
+        const EDGE = "https://k-sigl-realtime-gateway.eurolotto-analytics.workers.dev";
         const [siglText, teaser, trends, rates, meta] = await Promise.all([
-          fetch("api/v1/teaser.sigl", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("teaser.sigl HTTP " + r.status); return r.text(); }),
-          fetch("api/v1/teaser.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("teaser.json HTTP " + r.status); return r.json(); }),
+          fetch(`${EDGE}/api/v1/teaser.sigl`, { cache: "no-store" }).then((r) => r.ok ? r.text() : fetch("api/v1/teaser.sigl", { cache: "no-store" }).then((f) => f.text())).catch(() => fetch("api/v1/teaser.sigl", { cache: "no-store" }).then((f) => f.text())),
+          fetch(`${EDGE}/api/v1/teaser.json`, { cache: "no-store" }).then((r) => r.ok ? r.json() : fetch("api/v1/teaser.json", { cache: "no-store" }).then((f) => f.json())).catch(() => fetch("api/v1/teaser.json", { cache: "no-store" }).then((f) => f.json())),
           fetch("api/v1/trends.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("trends.json HTTP " + r.status); return r.json(); }),
           fetch("api/v1/rates.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("rates.json HTTP " + r.status); return r.json(); }),
           fetch("api/v1/meta.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("meta.json HTTP " + r.status); return r.json(); })

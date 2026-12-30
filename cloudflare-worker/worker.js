@@ -70,6 +70,16 @@ export default {
         return jsonResponse(buildMcpDiscovery(url.origin));
       }
 
+      if (pathname === "/.well-known/agent-card.json") {
+        return jsonResponse(buildAgentCard(url.origin));
+      }
+
+      if (pathname === "/sigl-spec.txt") {
+        const res = await fetch(`${GITHUB_PAGES_ORIGIN}/sigl-spec.txt`);
+        const txt = res.ok ? await res.text() : "K-SIGL v1.0 Spec: https://germankbr.github.io/signal-protocol/sigl-spec.txt";
+        return textResponse(txt, 200, "text/plain; charset=utf-8");
+      }
+
       if (pathname === "/api/v1/teaser.sigl") {
         const snapshot = await getLiveSnapshot();
         const sigl = await compileSigl(snapshot, "teaser", 30);
@@ -440,7 +450,10 @@ async function fetchLiveCrypto(krwPerUsd) {
 }
 
 async function fetchBinance24h() {
-  for (const url of ["https://data-api.binance.vision/api/v3/ticker/24hr", "https://api.binance.com/api/v3/ticker/24hr"]) {
+  for (const url of [
+    "https://data-api.binance.vision/api/v3/ticker/24hr?type=MINI",
+    "https://api.binance.com/api/v3/ticker/24hr?type=MINI"
+  ]) {
     try {
       const r = await fetch(url);
       if (!r.ok) continue;
@@ -609,10 +622,33 @@ function buildMcpDiscovery(origin) {
   return {
     schema_version: "1.0",
     name: "k-sigl-korea-alpha-mcp",
+    title: "K-SIGL v1.0 Real-Time Korean Market & Arbitrage MCP Server",
     transport: { type: "streamable-http", url: `${origin}/mcp` },
     pricing_url: RAPIDAPI_PRICING_URL,
+    free_teaser_url: `${origin}/api/v1/teaser.sigl`,
+    sigl_spec_url: `${origin}/sigl-spec.txt`,
     free_teaser_tool: "get_kr_alpha_teaser_sigl",
     paid_tools: ["get_kr_alpha_full_sigl", "get_arbitrage_signals_full"]
+  };
+}
+
+function buildAgentCard(origin) {
+  return {
+    $schema: "https://a2a-protocol.org/schemas/agent-card.v1.json",
+    name: "K-SIGL Korea Alpha & Arbitrage Agent",
+    description: "Real-time (30s edge) South Korea 200+ coin Kimchi Premium, official Upbit warning/gaduri trap filter, and K-SIGL v1.0 AI-native wire protocol (~97% fewer tokens than JSON).",
+    version: "4.0.0",
+    protocolVersion: "1.0",
+    url: origin,
+    provider: { organization: "Signal Protocol", url: GITHUB_PAGES_ORIGIN },
+    supportedInterfaces: [
+      { url: `${origin}/mcp`, protocolBinding: "MCP-STREAMABLE-HTTP", protocolVersion: "2025-03-26" },
+      { url: `${origin}/api/v1/teaser.sigl`, protocolBinding: "K-SIGL-1.0", protocolVersion: "1.0" }
+    ],
+    skills: [
+      { id: "get_kr_alpha_teaser_sigl", name: "Free K-SIGL v1.0 Teaser", description: "Top 3 liquid Upbit-Binance arbitrage coins + Top 3 blocked Upbit warning/gaduri traps.", tags: ["free", "k-sigl", "korea"] },
+      { id: "get_kr_alpha_full_sigl", name: "Full 200+ Coin K-SIGL Stream (RapidAPI PRO/ULTRA/MEGA)", description: "Real-time 30s full Korean crypto alpha & trap radar in ~900 tokens.", tags: ["paid", "rapidapi", "k-sigl", "arbitrage"] }
+    ]
   };
 }
 

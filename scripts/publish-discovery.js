@@ -14,6 +14,8 @@ const WELL_KNOWN_DIR = path.join(DOCS_DIR, ".well-known");
 const SITE_URL = "https://germankbr.github.io/signal-protocol";
 const RAPIDAPI_URL = "https://rapidapi.com/GERMANKBR/api/korean-trends-api1";
 const RAPIDAPI_PRICING_URL = "https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing";
+const EDGE_WORKER_URL = "https://k-sigl-realtime-gateway.eurolotto-analytics.workers.dev";
+const EDGE_MCP_URL = `${EDGE_WORKER_URL}/mcp`;
 const REPOSITORY_URL = "https://github.com/GERMANKBR/signal-protocol";
 const INDEXNOW_KEY = "b731e2ac22ab4c1c9bc317d54e17f12a";
 
@@ -301,8 +303,11 @@ function buildCatalog({ meta, trends, rates, crypto, premiumAll, arbitrageSignal
     k_sigl_protocol: {
       version: "1.0",
       spec_url: urlFor("/sigl-spec.txt"),
-      free_teaser_url: urlFor("/api/v1/teaser.sigl"),
+      free_teaser_url: `${EDGE_WORKER_URL}/api/v1/teaser.sigl`,
+      static_teaser_fallback_url: urlFor("/api/v1/teaser.sigl"),
       paid_full_stream_url: "https://korean-trends-api1.p.rapidapi.com/api/v1/agent-stream.sigl",
+      permanent_edge_mcp_url: EDGE_MCP_URL,
+      refresh_ttl_seconds: 30,
       token_savings_vs_json: "~97%"
     },
     example_use_cases: [
@@ -354,7 +359,8 @@ function buildLlmsTxt({ meta, trends, rates, crypto, premiumAll, arbitrageSignal
     teaserSigl || "@SIGL/1.0 mode=FREE_TEASER status=UNAVAILABLE",
     "```",
     `- Full K-SIGL Grammar Spec: ${urlFor("/sigl-spec.txt")}`,
-    `- Live Free Teaser Endpoint (Top 3 Tradable + Top 3 Blocked Traps): ${urlFor("/api/v1/teaser.sigl")}`,
+    `- Live Real-Time (30s) Free Teaser Endpoint (Cloudflare Edge): ${EDGE_WORKER_URL}/api/v1/teaser.sigl`,
+    `- Permanent Live Streamable HTTP MCP Server (Free Teaser + Paid Tools): ${EDGE_MCP_URL}`,
     `- Full 200+ Coin Paid K-SIGL Stream (RapidAPI Key Required): https://korean-trends-api1.p.rapidapi.com/api/v1/agent-stream.sigl`,
     "",
     "## Autonomous AI Agent Pay-Per-Call Access (x402 v2 on Solana Mainnet USDC — Zero Signup)",
@@ -596,9 +602,13 @@ function buildMcpManifest(updatedAt) {
     gateway_base_url: "https://korean-trends-api1.p.rapidapi.com",
     transport: {
       type: "streamable-http",
-      url: X402_MCP_URL
+      url: EDGE_MCP_URL
     },
     remotes: [
+      {
+        type: "streamable-http",
+        url: EDGE_MCP_URL
+      },
       {
         type: "streamable-http",
         url: X402_MCP_URL
@@ -684,6 +694,8 @@ function buildA2aAgentCard(updatedAt) {
       url: urlFor("/")
     },
     supportedInterfaces: [
+      { url: EDGE_MCP_URL, protocolBinding: "MCP-STREAMABLE-HTTP", protocolVersion: "2025-03-26" },
+      { url: `${EDGE_WORKER_URL}/api/v1/teaser.sigl`, protocolBinding: "K-SIGL-1.0", protocolVersion: "1.0" },
       { url: X402_MCP_URL, protocolBinding: "MCP-STREAMABLE-HTTP", protocolVersion: "2025-03-26" },
       { url: `${X402_GATEWAY_URL}/openapi.json`, protocolBinding: "HTTP-REST-X402", protocolVersion: "2.0" }
     ],
@@ -718,6 +730,10 @@ function buildOfficialMcpServerJson() {
       source: "github"
     },
     remotes: [
+      {
+        type: "streamable-http",
+        url: EDGE_MCP_URL
+      },
       {
         type: "streamable-http",
         url: X402_MCP_URL
