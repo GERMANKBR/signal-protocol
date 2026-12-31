@@ -3,105 +3,75 @@
   "tier": "FREE_TEASER",
   "api": "Arbitrage Profit Signal API v4.0 (Free Preview)",
   "endpoint": "/api/v1/teaser.json",
-  "updated_at": "2026-12-30T23:00:45.798Z",
+  "updated_at": "2026-12-31T03:42:30.129Z",
   "market_state": {
-    "usd_krw_rate": 1331.34,
-    "volume_weighted_premium_pct": 1.19,
-    "btc_premium_pct": 1.09,
-    "alt_spread_vs_btc_pct": 0.31,
+    "usd_krw_rate": 1333.88,
+    "volume_weighted_premium_pct": 1.1,
+    "btc_premium_pct": 0.6,
+    "alt_spread_vs_btc_pct": 0.3,
     "market_regime": "MILD_KIMCHI",
-    "k_heat_index": 81
+    "k_heat_index": 80
   },
   "summary": {
     "total_tracked_coins": 206,
-    "tradable_coins_count": 74,
-    "trap_warnings_count": 6,
-    "strong_buy_signals_count": 2,
-    "buy_signals_count": 33,
+    "tradable_coins_count": 84,
+    "trap_warnings_count": 7,
+    "strong_buy_signals_count": 0,
+    "buy_signals_count": 2,
     "max_tradable_net_roi_coin": {
-      "symbol": "CKB",
-      "net_roi_pct": 2.26,
-      "liquidity_tier": "T2",
-      "confidence_score": 73
+      "symbol": "RED",
+      "net_roi_pct": 1.02,
+      "liquidity_tier": "T1",
+      "confidence_score": 66
     },
     "max_net_roi_coin": {
-      "symbol": "CKB",
-      "net_roi_pct": 2.26
+      "symbol": "RED",
+      "net_roi_pct": 1.02
     }
   },
   "top_3_tradable_preview": [
     {
+      "symbol": "RED",
+      "gross_premium_pct": 1.27,
+      "net_roi_pct": 1.02,
+      "signal_grade": "BUY",
+      "tradable": true,
+      "risk_flag": "OK",
+      "risk_reason": "Liquid cross-exchange pair with no Upbit warning or wallet-lock anomaly.",
+      "action_opcode": "WATCH",
+      "confidence_score": 66,
+      "liquidity_tier": "T1",
+      "recommended_strategy": "BINANCE_BUY_UPBIT_SELL",
+      "direction": "kimchi_premium",
+      "liquidity": {
+        "upbit_volume_24h_krw": 76054846042,
+        "upbit_volume_24h_krw_billion": 76.05,
+        "binance_volume_24h_usdt": 30400068,
+        "binance_volume_24h_usdt_million": 30.4
+      },
+      "exchange_events": {
+        "upbit_warning": false,
+        "upbit_cautions": [
+          "PRICE_FLUCTUATIONS",
+          "TRADING_VOLUME_SOARING",
+          "DEPOSIT_AMOUNT_SOARING"
+        ]
+      },
+      "prices": {
+        "upbit_krw": 157,
+        "binance_usdt": 0.11622,
+        "binance_krw_equiv": 155.02
+      },
+      "estimated_fees": {
+        "upbit_fee_pct": 0.05,
+        "binance_fee_pct": 0.1,
+        "tier_slippage_pct": 0.1
+      }
+    },
+    {
       "symbol": "CKB",
-      "gross_premium_pct": 2.37,
-      "net_roi_pct": 2.26,
-      "signal_grade": "STRONG_BUY",
-      "tradable": true,
-      "risk_flag": "OK",
-      "risk_reason": "Liquid cross-exchange pair with no Upbit warning or wallet-lock anomaly.",
-      "action_opcode": "EXEC_ARB",
-      "confidence_score": 73,
-      "liquidity_tier": "T2",
-      "recommended_strategy": "BINANCE_BUY_UPBIT_SELL",
-      "direction": "kimchi_premium",
-      "liquidity": {
-        "upbit_volume_24h_krw": 1275638335,
-        "upbit_volume_24h_krw_billion": 1.28,
-        "binance_volume_24h_usdt": 2843452,
-        "binance_volume_24h_usdt_million": 2.84
-      },
-      "exchange_events": {
-        "upbit_warning": false,
-        "upbit_cautions": []
-      },
-      "prices": {
-        "upbit_krw": 1.54,
-        "binance_usdt": 0.00113,
-        "binance_krw_equiv": 1.5
-      },
-      "estimated_fees": {
-        "upbit_fee_pct": 0.05,
-        "binance_fee_pct": 0.1,
-        "tier_slippage_pct": 0.25
-      }
-    },
-    {
-      "symbol": "WLFI",
-      "gross_premium_pct": 2.54,
-      "net_roi_pct": 2.09,
-      "signal_grade": "STRONG_BUY",
-      "tradable": true,
-      "risk_flag": "OK",
-      "risk_reason": "Liquid cross-exchange pair with no Upbit warning or wallet-lock anomaly.",
-      "action_opcode": "EXEC_ARB",
-      "confidence_score": 81,
-      "liquidity_tier": "T2",
-      "recommended_strategy": "BINANCE_BUY_UPBIT_SELL",
-      "direction": "kimchi_premium",
-      "liquidity": {
-        "upbit_volume_24h_krw": 4123632334,
-        "upbit_volume_24h_krw_billion": 4.12,
-        "binance_volume_24h_usdt": 2355206,
-        "binance_volume_24h_usdt_million": 2.36
-      },
-      "exchange_events": {
-        "upbit_warning": false,
-        "upbit_cautions": []
-      },
-      "prices": {
-        "upbit_krw": 9.01,
-        "binance_usdt": 0.0066,
-        "binance_krw_equiv": 8.79
-      },
-      "estimated_fees": {
-        "upbit_fee_pct": 0.05,
-        "binance_fee_pct": 0.1,
-        "tier_slippage_pct": 0.25
-      }
-    },
-    {
-      "symbol": "JUP",
-      "gross_premium_pct": 1.65,
-      "net_roi_pct": 1.24,
+      "gross_premium_pct": 0.97,
+      "net_roi_pct": 0.81,
       "signal_grade": "BUY",
       "tradable": true,
       "risk_flag": "OK",
@@ -112,52 +82,86 @@
       "recommended_strategy": "BINANCE_BUY_UPBIT_SELL",
       "direction": "kimchi_premium",
       "liquidity": {
-        "upbit_volume_24h_krw": 726819171,
-        "upbit_volume_24h_krw_billion": 0.73,
-        "binance_volume_24h_usdt": 1034169,
-        "binance_volume_24h_usdt_million": 1.03
+        "upbit_volume_24h_krw": 1437606828,
+        "upbit_volume_24h_krw_billion": 1.44,
+        "binance_volume_24h_usdt": 3127974,
+        "binance_volume_24h_usdt_million": 3.13
       },
       "exchange_events": {
         "upbit_warning": false,
         "upbit_cautions": []
       },
       "prices": {
-        "upbit_krw": 262,
-        "binance_usdt": 0.1936,
-        "binance_krw_equiv": 257.75
+        "upbit_krw": 1.67,
+        "binance_usdt": 0.00124,
+        "binance_krw_equiv": 1.65
       },
       "estimated_fees": {
         "upbit_fee_pct": 0.05,
         "binance_fee_pct": 0.1,
         "tier_slippage_pct": 0.25
       }
+    },
+    {
+      "symbol": "ALGO",
+      "gross_premium_pct": 0.99,
+      "net_roi_pct": 0.74,
+      "signal_grade": "WATCH",
+      "tradable": true,
+      "risk_flag": "OK",
+      "risk_reason": "Liquid cross-exchange pair with no Upbit warning or wallet-lock anomaly.",
+      "action_opcode": "WATCH",
+      "confidence_score": 88,
+      "liquidity_tier": "T1",
+      "recommended_strategy": "BINANCE_BUY_UPBIT_SELL",
+      "direction": "kimchi_premium",
+      "liquidity": {
+        "upbit_volume_24h_krw": 5426414973,
+        "upbit_volume_24h_krw_billion": 5.43,
+        "binance_volume_24h_usdt": 13465706,
+        "binance_volume_24h_usdt_million": 13.47
+      },
+      "exchange_events": {
+        "upbit_warning": false,
+        "upbit_cautions": []
+      },
+      "prices": {
+        "upbit_krw": 163,
+        "binance_usdt": 0.121,
+        "binance_krw_equiv": 161.4
+      },
+      "estimated_fees": {
+        "upbit_fee_pct": 0.05,
+        "binance_fee_pct": 0.1,
+        "tier_slippage_pct": 0.1
+      }
     }
   ],
   "top_3_trap_warnings_preview": [
     {
       "symbol": "AI",
-      "gross_premium_pct": 24.93,
+      "gross_premium_pct": 22.74,
       "risk_flag": "TRAP_LOCK",
-      "risk_reason": "Extreme 24.93% divergence — likely deposit/withdrawal suspension (가두리).",
+      "risk_reason": "Extreme 22.74% divergence — likely deposit/withdrawal suspension (가두리).",
       "action_opcode": "AVOID_TRAP"
     },
     {
       "symbol": "0G",
-      "gross_premium_pct": 18.77,
+      "gross_premium_pct": 18.65,
       "risk_flag": "WARN_UPBIT",
       "risk_reason": "Official Upbit investment warning (투자유의종목) — high delisting/wallet-lock risk.",
       "action_opcode": "AVOID_TRAP"
     },
     {
-      "symbol": "ARDR",
-      "gross_premium_pct": -14.71,
+      "symbol": "PROVE",
+      "gross_premium_pct": 15.38,
       "risk_flag": "TRAP_LOCK",
-      "risk_reason": "Extreme -14.71% divergence — likely deposit/withdrawal suspension (가두리).",
+      "risk_reason": "Extreme 15.38% divergence — likely deposit/withdrawal suspension (가두리).",
       "action_opcode": "AVOID_TRAP"
     }
   ],
   "locked": {
-    "hidden_tradable_coins": 71,
+    "hidden_tradable_coins": 81,
     "hidden_total_coins": 203,
     "full_endpoints_via_rapidapi": [
       "https://korean-trends-api1.p.rapidapi.com/api/v1/arbitrage-signals.json",
