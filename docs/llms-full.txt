@@ -3,7 +3,7 @@
 > Hourly South Korea market intelligence & crypto arbitrage API: 200+ coin Kimchi Premium spreads (Upbit vs Binance), fee-adjusted Net ROI signals, Google Trends KR, and KRW FX rates. Commercial plans on RapidAPI (Basic Free 100 req/mo, Pro $9.99/mo, Ultra $29.90/mo, Mega $99.00/mo).
 > [KR] 매시간 자동 갱신되는 한국 시장·암호화폐 데이터 유료 API: 업비트-바이낸스 200개+ 코인 김치프리미엄, 수수료 반영 순수익(Net ROI) 차익거래 시그널, 한국 구글 트렌드, 원화 환율 제공. RapidAPI에서 유료 구독(PRO $9.99/월, ULTRA $29.90/월, MEGA $99/월) 및 API 키 즉시 발급 가능.
 
-Generated at: 2027-01-01T00:36:34.772Z
+Generated at: 2027-01-01T07:34:04.719Z
 Homepage: https://germankbr.github.io/signal-protocol/
 Commercial Access & Checkout: https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing
 RapidAPI Listing: https://rapidapi.com/GERMANKBR/api/korean-trends-api1
@@ -13,22 +13,22 @@ MCP Manifest: https://germankbr.github.io/signal-protocol/.well-known/mcp.json
 
 ## Live K-SIGL v1.0 Teaser
 ```sigl
-@SIGL/1.0 mode=FREE_TEASER ts=2027-01-01T00:36:31.900Z ttl_s=1200 origin=KR_SIGNAL_PROTOCOL
+@SIGL/1.0 mode=FREE_TEASER ts=2027-01-01T07:34:01.971Z ttl_s=1200 origin=KR_SIGNAL_PROTOCOL
 !GRAMMAR sym|dir(K=kimchi,D=disc)|gross%|netRoi%|liq(T1>=5B,T2>=0.5B,T3<0.5B)|upbit24h_B_KRW|bin24h_M_USD|conf(0-100)|risk|cautions|act
-@REGIME fx.usdkrw=1329.67 vwKimp=+1.72% btcKimp=+1.74% altGap=+0.11% regime=MILD_KIMCHI kHeat=84/100 n=205 tradable=90 traps=6
+@REGIME fx.usdkrw=1329.67 vwKimp=+1.68% btcKimp=+1.67% altGap=+0.14% regime=MILD_KIMCHI kHeat=84/100 n=206 tradable=83 traps=6
 
-@ALPHA.TOP3_PREVIEW (locked=87 more tradable coins)
-ESP|K|+2.55|+2.14|T2|1.9|0.6|75|OK|VOLSURGE|EXEC_ARB
-MINA|K|+2.17|+1.90|T1|88.1|14.2|95|OK|-|EXEC_ARB
-ZKC|K|+2.28|+1.88|T2|5.4|1.5|81|OK|-|EXEC_ARB
+@ALPHA.TOP3_PREVIEW (locked=80 more tradable coins)
+YGG|K|+2.99|+2.59|T2|0.8|0.7|81|OK|-|EXEC_ARB
+JUP|K|+2.04|+1.63|T2|0.6|1.2|81|OK|-|EXEC_ARB
+MIRA|K|+2.02|+1.62|T2|3.5|1.1|81|OK|-|EXEC_ARB
 
 @TRAPS.TOP3_BLOCKED (avoid transfer — gaduri/Upbit warnings)
-0G|K|+23.82|+22.64|T3|0.6|0.4|20|WARN_UPBIT|GPD|AVOID_TRAP
-AI|K|+18.51|+17.42|T3|0.3|0.2|25|TRAP_LOCK|-|AVOID_TRAP
-KAVA|K|+11.82|+11.37|T2|1.1|0.9|20|WARN_UPBIT|GPD|AVOID_TRAP
+0G|K|+19.32|+18.20|T3|1.1|0.5|20|WARN_UPBIT|GPD|AVOID_TRAP
+AI|K|+16.16|+15.06|T3|0.2|0.2|25|TRAP_LOCK|-|AVOID_TRAP
+ARDR|D|-13.17|+14.08|T3|1.0|0.1|20|TRAP_LOCK|VOLSURGE|AVOID_TRAP
 
 @PULSE.FX USD=1329.67 EUR=1405.74 JPY=8.17 CNY=199.16 GBP=1687.98
-@PULSE.TRENDS_KR 1:한화 이글스(500+) | 2:철도(200+) | 3:전북 현대 모터스 fc(200+)
+@PULSE.TRENDS_KR 1:유시은(200+) | 2:에스컬레이터(1000+) | 3:다시보기(200+)
 
 @DECISION.MATRIX
 R1: risk!=OK => ABORT_TRANSFER (Upbit WARN_UPBIT or TRAP_LOCK indicates suspended wallet/gaduri)
@@ -42,7 +42,7 @@ gate=LOCKED_TEASER unlock_full_200_coins=https://rapidapi.com/GERMANKBR/api/kore
 rapidapi.plans=BASIC:$0/100req(test) PRO:$9.99/15k ULTRA:$29.90/500k MEGA:$99.00/2M checkout=https://rapidapi.com/GERMANKBR/api/korean-trends-api1/pricing
 rapidapi.endpoints=https://korean-trends-api1.p.rapidapi.com/api/v1/agent-stream.sigl | https://korean-trends-api1.p.rapidapi.com/api/v1/arbitrage-signals.json
 x402.solana_usdc=https://traveller-contacted-premises-karma.trycloudflare.com/api/v1/kr/kimchi-premium ($0.003/call) mcp=https://traveller-contacted-premises-karma.trycloudflare.com/mcp
-@INTEGRITY sha256=a605c66440d610c5 approx_tokens=509
+@INTEGRITY sha256=54132128e543dd83 approx_tokens=507
 ```
 
 ## Positioning & Paid Plans (유료 플랜 안내)
@@ -63,21 +63,21 @@ Built for developers, trading bots, and AI agents (Pickle, Meta Muse, ChatGPT, C
 - GET https://korean-trends-api1.p.rapidapi.com/api/v1/meta.json: API metadata, source status, pricing entry point, and endpoint catalog.
 
 ## Top 3 Tradable Alpha Preview (Full 200+ Coins Locked to RapidAPI)
-- ESP: Net ROI +2.14% (T2, conf 75/100, BINANCE_BUY_UPBIT_SELL, gross 2.55%)
-- MINA: Net ROI +1.9% (T1, conf 95/100, BINANCE_BUY_UPBIT_SELL, gross 2.17%)
-- ZKC: Net ROI +1.88% (T2, conf 81/100, BINANCE_BUY_UPBIT_SELL, gross 2.28%)
+- YGG: Net ROI +2.59% (T2, conf 81/100, BINANCE_BUY_UPBIT_SELL, gross 2.99%)
+- JUP: Net ROI +1.63% (T2, conf 81/100, BINANCE_BUY_UPBIT_SELL, gross 2.04%)
+- MIRA: Net ROI +1.62% (T2, conf 81/100, BINANCE_BUY_UPBIT_SELL, gross 2.02%)
 
 ## Top 3 Blocked Trap Warnings (Upbit Warnings & Gaduri Protection)
-- 0G: BLOCKED WARN_UPBIT (gross 23.82%) — Official Upbit investment warning (투자유의종목) — high delisting/wallet-lock risk.
-- AI: BLOCKED TRAP_LOCK (gross 18.51%) — Extreme 18.51% divergence — likely deposit/withdrawal suspension (가두리).
-- KAVA: BLOCKED WARN_UPBIT (gross 11.82%) — Official Upbit investment warning (투자유의종목) — high delisting/wallet-lock risk.
+- 0G: BLOCKED WARN_UPBIT (gross 19.32%) — Official Upbit investment warning (투자유의종목) — high delisting/wallet-lock risk.
+- AI: BLOCKED TRAP_LOCK (gross 16.16%) — Extreme 16.16% divergence — likely deposit/withdrawal suspension (가두리).
+- ARDR: BLOCKED TRAP_LOCK (gross -13.17%) — Extreme -13.17% divergence — likely deposit/withdrawal suspension (가두리).
 
 ## Latest Korean Trends Preview
-- 1. 한화 이글스 (500+)
-- 2. 철도 (200+)
-- 3. 전북 현대 모터스 fc (200+)
-- 4. 맥도날드 (100+)
-- 5. 버스 (500+)
+- 1. 유시은 (200+)
+- 2. 에스컬레이터 (1000+)
+- 3. 다시보기 (200+)
+- 4. 김연경 (10000+)
+- 5. 옌스 카스트로프 (1000+)
 
 ## Latest FX Snapshot
 - USD/KRW: 1329.67
